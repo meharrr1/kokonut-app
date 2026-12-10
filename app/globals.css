@@ -224,10 +224,92 @@
   --k-aurora-2: rgba(150, 160, 90, 0.06);
   --k-aurora-3: transparent;
 }
-[data-palette="calm"] [style*="drop-shadow"] {
+
+/* Dark palettes taken from Pinterest pins; muted, no glow. */
+[data-palette="noir"] {
+  --k-ink: #121212;
+  --k-night: #191817;
+  --k-dusk: #211f1d;
+  --k-haze: #2b2825;
+  --k-cream: #e6e0d6;
+  --k-accent: #b07a45;
+  --k-star: #e6e0d6;
+  --k-grain: 0.05;
+  --k-aurora-1: rgba(75,30,35,0.22);
+  --k-aurora-2: rgba(107,111,78,0.08);
+  --k-aurora-3: transparent;
+}
+[data-palette="clay"] {
+  --k-ink: #121212;
+  --k-night: #1a1a1c;
+  --k-dusk: #21232a;
+  --k-haze: #2b3440;
+  --k-cream: #d6d2c8;
+  --k-accent: #c06a52;
+  --k-star: #d6d2c8;
+  --k-grain: 0.05;
+  --k-aurora-1: rgba(110,59,70,0.2);
+  --k-aurora-2: rgba(43,52,64,0.25);
+  --k-aurora-3: transparent;
+}
+[data-palette="twilight"] {
+  --k-ink: #0b0e17;
+  --k-night: #10141f;
+  --k-dusk: #161b29;
+  --k-haze: #1e2434;
+  --k-cream: #ece4d4;
+  --k-accent: #b48a2d;
+  --k-star: #ece4d4;
+  --k-grain: 0.05;
+  --k-aurora-1: rgba(82,33,54,0.25);
+  --k-aurora-2: rgba(13,90,99,0.14);
+  --k-aurora-3: transparent;
+}
+[data-palette="dahlia"] {
+  --k-ink: #161c22;
+  --k-night: #1c242c;
+  --k-dusk: #232c35;
+  --k-haze: #2d3842;
+  --k-cream: #e2dacb;
+  --k-accent: #c48a88;
+  --k-star: #e2dacb;
+  --k-grain: 0.05;
+  --k-aurora-1: rgba(122,59,67,0.18);
+  --k-aurora-2: rgba(82,100,110,0.12);
+  --k-aurora-3: transparent;
+}
+[data-palette="lilac"] {
+  --k-ink: #121015;
+  --k-night: #19161d;
+  --k-dusk: #211d27;
+  --k-haze: #2c2733;
+  --k-cream: #e6dfea;
+  --k-accent: #9983a3;
+  --k-star: #d5ccdb;
+  --k-grain: 0.05;
+  --k-aurora-1: rgba(101,87,110,0.18);
+  --k-aurora-2: rgba(153,131,163,0.06);
+  --k-aurora-3: transparent;
+}
+[data-palette="calm"] [style*="drop-shadow"],
+[data-palette="noir"] [style*="drop-shadow"],
+[data-palette="clay"] [style*="drop-shadow"],
+[data-palette="twilight"] [style*="drop-shadow"],
+[data-palette="dahlia"] [style*="drop-shadow"],
+[data-palette="lilac"] [style*="drop-shadow"] {
   filter: none !important;
 }
 [data-palette="calm"] [style*="box-shadow"],
-[data-palette="calm"] [class*="shadow-"] {
+[data-palette="noir"] [style*="box-shadow"],
+[data-palette="clay"] [style*="box-shadow"],
+[data-palette="twilight"] [style*="box-shadow"],
+[data-palette="dahlia"] [style*="box-shadow"],
+[data-palette="lilac"] [style*="box-shadow"],
+[data-palette="calm"] [class*="shadow-"],
+[data-palette="noir"] [class*="shadow-"],
+[data-palette="clay"] [class*="shadow-"],
+[data-palette="twilight"] [class*="shadow-"],
+[data-palette="dahlia"] [class*="shadow-"],
+[data-palette="lilac"] [class*="shadow-"] {
   box-shadow: none !important;
 }

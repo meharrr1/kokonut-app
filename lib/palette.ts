@@ -8,6 +8,11 @@ import type { Phase } from "@/lib/cycle"
 
 export type PaletteId =
   | "calm"
+  | "noir"
+  | "clay"
+  | "twilight"
+  | "dahlia"
+  | "lilac"
   | "midnight"
   | "aubergine"
   | "olive"
@@ -22,6 +27,56 @@ export interface Palette {
 }
 
 export const PALETTES: Record<PaletteId, Palette> = {
+  noir: {
+    id: "noir",
+    name: "Old Money (Bone, Merlot, Tobacco)",
+    phase: {
+      menstrual: ["#8c3a42", "#a8565d"],
+      follicular: ["#8a5a2b", "#b07a45"],
+      ovulatory: ["#6b6f4e", "#8e9369"],
+      luteal: ["#3e4d63", "#5f7088"],
+    },
+  },
+  clay: {
+    id: "clay",
+    name: "Mulberry Clay",
+    phase: {
+      menstrual: ["#6e3b46", "#94566a"],
+      follicular: ["#9a4e3a", "#c06a52"],
+      ovulatory: ["#5f6650", "#848b6e"],
+      luteal: ["#3d4a5a", "#5d6c80"],
+    },
+  },
+  twilight: {
+    id: "twilight",
+    name: "Twilight Garden",
+    phase: {
+      menstrual: ["#7b2d4a", "#9e4466"],
+      follicular: ["#b48a2d", "#cba354"],
+      ovulatory: ["#2d6a4f", "#4f8a6c"],
+      luteal: ["#0d5a63", "#2f7f89"],
+    },
+  },
+  dahlia: {
+    id: "dahlia",
+    name: "Dahlia Slate",
+    phase: {
+      menstrual: ["#7a3b43", "#9a5059"],
+      follicular: ["#9f6d6c", "#c48a88"],
+      ovulatory: ["#b3ab9e", "#cfc8bb"],
+      luteal: ["#52646e", "#71848f"],
+    },
+  },
+  lilac: {
+    id: "lilac",
+    name: "Lilac Smoke",
+    phase: {
+      menstrual: ["#9a6274", "#b8808f"],
+      follicular: ["#7d6a87", "#9983a3"],
+      ovulatory: ["#a99bb3", "#d5ccdb"],
+      luteal: ["#4f4559", "#65576e"],
+    },
+  },
   // Muted: every cycle colour shares the same softness and lightness.
   calm: {
     id: "calm",
