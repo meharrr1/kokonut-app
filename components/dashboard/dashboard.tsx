@@ -1,6 +1,6 @@
 "use client"
 
-import { Bomb, CircleDot, Dumbbell, Orbit as OrbitIcon } from "lucide-react"
+import { Dumbbell, Hourglass, ListTodo, Moon } from "lucide-react"
 import { MotionConfig, motion } from "motion/react"
 import { useState, useSyncExternalStore } from "react"
 
@@ -60,16 +60,16 @@ function DashboardInner() {
   const tabs = [
     {
       id: "tasks",
-      title: "Pop",
-      icon: CircleDot,
+      title: "Today",
+      icon: ListTodo,
       content: (
         <TasksPanel tasks={data.tasks} today={today} actions={actions} />
       ),
     },
     {
       id: "deadlines",
-      title: "Fuses",
-      icon: Bomb,
+      title: "Due",
+      icon: Hourglass,
       content: (
         <DeadlinesPanel
           deadlines={data.deadlines}
@@ -81,7 +81,7 @@ function DashboardInner() {
     {
       id: "cycle",
       title: "Cycle",
-      icon: OrbitIcon,
+      icon: Moon,
       content: (
         <CyclePanel cycle={data.cycle} today={today} actions={actions} />
       ),
@@ -104,7 +104,6 @@ function DashboardInner() {
 
   return (
     <main className="relative min-h-svh overflow-hidden bg-black text-zinc-100">
-      <Aurora />
       <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:py-14">
         <header className="lg:sticky lg:top-14">
           <motion.p
@@ -162,9 +161,9 @@ function DashboardInner() {
             <Hl onGo={setTab} to="tasks" color="#22d3ee">
               {left === 0
                 ? "nothing"
-                : `${left} ${left === 1 ? "bubble" : "bubbles"}`}
+                : `${left} ${left === 1 ? "thing" : "things"}`}
             </Hl>{" "}
-            left to pop
+            left to do
             {next ? (
               <>
                 {" "}
@@ -173,8 +172,8 @@ function DashboardInner() {
                   {next.title}
                 </Hl>{" "}
                 {diffDays(today, next.due) < 0
-                  ? "already blew up 💥"
-                  : `blows ${relativeDays(diffDays(today, next.due)).toLowerCase()}`}
+                  ? "is overdue"
+                  : `is due ${relativeDays(diffDays(today, next.due)).toLowerCase()}`}
               </>
             ) : null}
             .
@@ -193,7 +192,7 @@ function DashboardInner() {
             label="Sections"
             activeColor="bg-white"
             activeTextColor="text-black"
-            className="max-w-none [&>div:first-child>div]:bg-white/[0.06] [&>div:last-child]:border-white/[0.08] [&>div:last-child]:bg-zinc-950/70 [&>div:last-child]:backdrop-blur-xl"
+            className="max-w-none [&>div:first-child>div]:bg-white/[0.05] [&>div:last-child]:border-transparent [&>div:last-child]:bg-transparent"
           />
         </motion.div>
       </div>
@@ -217,52 +216,10 @@ function Hl({
     <button
       type="button"
       onClick={() => onGo(to)}
-      className="rounded-md px-1 font-medium underline decoration-2 underline-offset-4 transition-colors hover:bg-white/5"
-      style={{ color, textDecorationColor: `${color}66` }}
+      className="font-medium transition-[text-shadow] hover:[text-shadow:0_0_16px_currentColor]"
+      style={{ color }}
     >
       {children}
     </button>
-  )
-}
-
-/** Slow drifting color blobs behind everything. */
-function Aurora() {
-  const blobs = [
-    {
-      c: "rgba(34,211,238,0.16)",
-      x: ["-10%", "15%", "-10%"],
-      y: ["-10%", "10%", "-10%"],
-      s: "w-[38rem] h-[38rem] -left-40 -top-40",
-      d: 22,
-    },
-    {
-      c: "rgba(251,113,133,0.14)",
-      x: ["10%", "-15%", "10%"],
-      y: ["0%", "15%", "0%"],
-      s: "w-[34rem] h-[34rem] -right-40 top-20",
-      d: 26,
-    },
-    {
-      c: "rgba(190,242,100,0.10)",
-      x: ["0%", "20%", "0%"],
-      y: ["10%", "-10%", "10%"],
-      s: "w-[30rem] h-[30rem] left-1/3 -bottom-40",
-      d: 30,
-    },
-  ]
-  return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0">
-      {blobs.map((b, i) => (
-        <motion.div
-          key={i}
-          className={`absolute rounded-full blur-3xl ${b.s}`}
-          style={{
-            background: `radial-gradient(circle, ${b.c}, transparent 65%)`,
-          }}
-          animate={{ x: b.x, y: b.y }}
-          transition={{ duration: b.d, repeat: Infinity, ease: "easeInOut" }}
-        />
-      ))}
-    </div>
   )
 }
