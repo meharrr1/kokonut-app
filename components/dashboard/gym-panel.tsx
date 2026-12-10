@@ -24,15 +24,13 @@ export function GymPanel({
   return (
     <div className="flex flex-col gap-5">
       <Card className="relative overflow-hidden border-lime-400/20 bg-gradient-to-br from-lime-400/15 via-lime-400/[0.04] to-transparent">
-        <p className="text-xs uppercase tracking-wider text-lime-300/80">
+        <p className="text-xs tracking-wider text-lime-300/80 uppercase">
           Today · {WEEKDAYS[todayIdx]}
         </p>
         <p className="mt-1 text-2xl font-semibold text-zinc-50">
           {todays.focus}
         </p>
-        <p className="mt-1 text-sm text-zinc-400">
-          Tomorrow: {tomorrow.focus}
-        </p>
+        <p className="mt-1 text-sm text-zinc-400">Tomorrow: {tomorrow.focus}</p>
         {todays.rest ? (
           <BedDouble
             className="absolute -right-2 -bottom-3 size-20 text-lime-300/10"

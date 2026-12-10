@@ -1,8 +1,10 @@
 "use client"
 
 import { Plus, Repeat, Trash2 } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
 import { useState } from "react"
 
+import { RollingText, listItem } from "@/components/dashboard/motion"
 import { Badge, Checkbox, Chip, TextInput } from "@/components/dashboard/ui"
 import { Button } from "@/components/ui/button"
 import type { Repeat as RepeatT, Task, TaskKind } from "@/lib/types"
@@ -53,60 +55,69 @@ export function TasksPanel({
             Chores
           </Chip>
         </div>
-        <span className="text-xs text-zinc-500 tabular-nums">
-          {left} left
+        <span className="flex items-center gap-1 text-xs text-zinc-500 tabular-nums">
+          <RollingText value={left} /> left
         </span>
       </div>
 
       <ul className="flex flex-col">
-        {shown.map(({ task, done }) => (
-          <li
-            key={task.id}
-            className="group flex items-center gap-3 border-b border-white/[0.05] py-2.5 last:border-0"
-          >
-            <Checkbox
-              checked={done}
-              onChange={() => actions.toggleTask(task.id)}
-              label={`Mark "${task.title}" ${done ? "not done" : "done"}`}
-              tone={task.kind === "work" ? "bg-sky-400" : "bg-violet-400"}
-            />
-            <span
-              className={cn(
-                "size-1.5 shrink-0 rounded-full",
-                task.kind === "work" ? "bg-sky-400" : "bg-violet-400"
-              )}
-              aria-hidden="true"
-            />
-            <span
-              className={cn(
-                "min-w-0 flex-1 truncate text-sm",
-                done ? "text-zinc-500 line-through" : "text-zinc-100"
-              )}
+        <AnimatePresence initial={false} mode="popLayout">
+          {shown.map(({ task, done }) => (
+            <motion.li
+              key={task.id}
+              {...listItem}
+              className="group flex items-center gap-3 border-b border-white/[0.05] py-2.5 last:border-0"
             >
-              {task.title}
-            </span>
-            {task.repeat !== "none" && (
-              <Badge className="flex items-center gap-1">
-                <Repeat className="size-3" aria-hidden="true" />
-                {task.repeat}
-              </Badge>
-            )}
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              aria-label={`Delete "${task.title}"`}
-              className="text-zinc-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 max-sm:opacity-60"
-              onClick={() => actions.removeTask(task.id)}
+              <Checkbox
+                checked={done}
+                onChange={() => actions.toggleTask(task.id)}
+                label={`Mark "${task.title}" ${done ? "not done" : "done"}`}
+                tone={task.kind === "work" ? "bg-sky-400" : "bg-violet-400"}
+              />
+              <span
+                className={cn(
+                  "size-1.5 shrink-0 rounded-full",
+                  task.kind === "work" ? "bg-sky-400" : "bg-violet-400"
+                )}
+                aria-hidden="true"
+              />
+              <span
+                className={cn(
+                  "min-w-0 flex-1 truncate text-sm",
+                  done ? "text-zinc-500 line-through" : "text-zinc-100"
+                )}
+              >
+                {task.title}
+              </span>
+              {task.repeat !== "none" && (
+                <Badge className="flex items-center gap-1">
+                  <Repeat className="size-3" aria-hidden="true" />
+                  {task.repeat}
+                </Badge>
+              )}
+              <Button
+                variant="ghost"
+                size="icon-xs"
+                aria-label={`Delete "${task.title}"`}
+                className="text-zinc-500 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 max-sm:opacity-60"
+                onClick={() => actions.removeTask(task.id)}
+              >
+                <Trash2 />
+              </Button>
+            </motion.li>
+          ))}
+          {shown.length === 0 && (
+            <motion.li
+              key="empty"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="py-6 text-center text-sm text-zinc-500"
             >
-              <Trash2 />
-            </Button>
-          </li>
-        ))}
-        {shown.length === 0 && (
-          <li className="py-6 text-center text-sm text-zinc-500">
-            Nothing here yet. Add one below.
-          </li>
-        )}
+              Nothing here yet. Add one below.
+            </motion.li>
+          )}
+        </AnimatePresence>
       </ul>
 
       <form
@@ -131,7 +142,11 @@ export function TasksPanel({
           </Button>
         </div>
         <div className="flex flex-wrap gap-1.5">
-          <Chip tone="sky" active={kind === "work"} onClick={() => setKind("work")}>
+          <Chip
+            tone="sky"
+            active={kind === "work"}
+            onClick={() => setKind("work")}
+          >
             Work
           </Chip>
           <Chip

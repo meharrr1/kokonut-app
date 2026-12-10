@@ -2,6 +2,7 @@
 
 import { Droplet, Dumbbell } from "lucide-react"
 
+import { RollingText } from "@/components/dashboard/motion"
 import { Card, Chip, SectionTitle } from "@/components/dashboard/ui"
 import { Button } from "@/components/ui/button"
 import { PHASE_INFO, cycleStatus, periodDays } from "@/lib/cycle"
@@ -51,11 +52,11 @@ export function CyclePanel({
       {status ? (
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-wider text-zinc-500">
+            <p className="text-xs tracking-wider text-zinc-500 uppercase">
               Cycle day
             </p>
-            <p className="text-4xl font-semibold tabular-nums text-rose-300">
-              {status.day}
+            <p className="text-4xl font-semibold text-rose-300 tabular-nums">
+              <RollingText value={status.day} />
               <span className="ml-1 text-base font-normal text-zinc-500">
                 / {status.cycleLength}
               </span>
@@ -65,7 +66,7 @@ export function CyclePanel({
             </p>
           </div>
           <div className="text-right">
-            <p className="text-xs uppercase tracking-wider text-zinc-500">
+            <p className="text-xs tracking-wider text-zinc-500 uppercase">
               Next period
             </p>
             <p

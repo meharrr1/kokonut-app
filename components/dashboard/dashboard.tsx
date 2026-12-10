@@ -7,6 +7,7 @@ import {
   Dumbbell,
   type LucideIcon,
 } from "lucide-react"
+import { MotionConfig, motion } from "motion/react"
 import { useState, useSyncExternalStore } from "react"
 
 import { CyclePanel } from "@/components/dashboard/cycle-panel"
@@ -14,6 +15,7 @@ import {
   DeadlinesPanel,
   urgencyColor,
 } from "@/components/dashboard/deadlines-panel"
+import { RollingText, fadeUp, stagger } from "@/components/dashboard/motion"
 import { GymPanel } from "@/components/dashboard/gym-panel"
 import { TasksPanel } from "@/components/dashboard/tasks-panel"
 import { Card } from "@/components/dashboard/ui"
@@ -40,7 +42,11 @@ export function Dashboard() {
     () => false
   )
   if (!mounted) return <div className="min-h-svh bg-zinc-950" />
-  return <DashboardInner />
+  return (
+    <MotionConfig reducedMotion="user">
+      <DashboardInner />
+    </MotionConfig>
+  )
 }
 
 function greeting() {
@@ -152,11 +158,7 @@ function DashboardInner() {
       title: "Gym",
       icon: Dumbbell,
       content: (
-        <GymPanel
-          gym={data.gym}
-          today={today}
-          phase={cycle?.phase ?? null}
-        />
+        <GymPanel gym={data.gym} today={today} phase={cycle?.phase ?? null} />
       ),
     },
   ]
@@ -165,21 +167,30 @@ function DashboardInner() {
     <main className="min-h-svh bg-zinc-950 text-zinc-100">
       <div className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(163,230,53,0.08),transparent_60%)]" />
       <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:py-10">
-        <div className="flex flex-col gap-4">
-          <header>
+        <motion.div
+          className="flex flex-col gap-4"
+          variants={stagger}
+          initial="hidden"
+          animate="show"
+        >
+          <motion.header variants={fadeUp}>
             <p className="text-sm text-zinc-500">{formatLong(today)}</p>
             <h1 className="text-2xl font-semibold tracking-tight">
               {greeting()} ✨
             </h1>
-          </header>
+          </motion.header>
 
           <div className="grid grid-cols-2 gap-3">
             {tiles.map((t) => (
-              <button
+              <motion.button
                 key={t.id}
                 type="button"
+                variants={fadeUp}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => setTab(t.id)}
-                className="text-left"
+                aria-label={`${t.label}: ${t.value}. Open ${t.id} tab`}
+                className="rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
               >
                 <Card className="h-full transition-colors hover:border-white/[0.12] hover:bg-zinc-900">
                   <div className="flex items-center gap-1.5 text-xs text-zinc-500">
@@ -192,58 +203,66 @@ function DashboardInner() {
                       t.valueClass ?? "text-zinc-50"
                     )}
                   >
-                    {t.value}
+                    <RollingText value={t.value} />
                   </p>
                   <p className="mt-0.5 text-xs text-zinc-500">{t.sub}</p>
                 </Card>
-              </button>
+              </motion.button>
             ))}
           </div>
 
-          <Card className="p-0">
-            <AppleActivityCard
-              title="Today's progress"
-              titleAs="h2"
-              activities={[
-                {
-                  label: "WORK",
-                  color: "#38BDF8",
-                  colorEnd: "#7DD3FC",
-                  size: 150,
-                  current: doneCount(work),
-                  target: Math.max(work.length, 1),
-                  unit: "TASKS",
-                },
-                {
-                  label: "CHORES",
-                  color: "#A78BFA",
-                  colorEnd: "#C4B5FD",
-                  size: 116,
-                  current: doneCount(chores),
-                  target: Math.max(chores.length, 1),
-                  unit: "DONE",
-                },
-                {
-                  label: "CYCLE",
-                  color: "#FB7185",
-                  colorEnd: "#FDA4AF",
-                  size: 82,
-                  current: cycle ? Math.min(cycle.day, cycle.cycleLength) : 0,
-                  target: cycle?.cycleLength ?? 28,
-                  unit: "DAYS",
-                },
-              ]}
-            />
-          </Card>
-        </div>
+          <motion.div variants={fadeUp}>
+            <Card className="p-0">
+              <AppleActivityCard
+                title="Today's progress"
+                titleAs="h2"
+                activities={[
+                  {
+                    label: "WORK",
+                    color: "#38BDF8",
+                    colorEnd: "#7DD3FC",
+                    size: 150,
+                    current: doneCount(work),
+                    target: Math.max(work.length, 1),
+                    unit: "TASKS",
+                  },
+                  {
+                    label: "CHORES",
+                    color: "#A78BFA",
+                    colorEnd: "#C4B5FD",
+                    size: 116,
+                    current: doneCount(chores),
+                    target: Math.max(chores.length, 1),
+                    unit: "DONE",
+                  },
+                  {
+                    label: "CYCLE",
+                    color: "#FB7185",
+                    colorEnd: "#FDA4AF",
+                    size: 82,
+                    current: cycle ? Math.min(cycle.day, cycle.cycleLength) : 0,
+                    target: cycle?.cycleLength ?? 28,
+                    unit: "DAYS",
+                  },
+                ]}
+              />
+            </Card>
+          </motion.div>
+        </motion.div>
 
-        <SmoothTab
-          items={tabs}
-          value={tab}
-          onChange={setTab}
-          label="Sections"
-          className="max-w-none [&>div:last-child]:border-white/[0.06] [&>div:last-child]:bg-zinc-900/60"
-        />
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
+        >
+          <SmoothTab
+            items={tabs}
+            value={tab}
+            onChange={setTab}
+            label="Sections"
+            className="max-w-none [&>div:last-child]:border-white/[0.06] [&>div:last-child]:bg-zinc-900/60"
+          />
+        </motion.div>
       </div>
     </main>
   )
