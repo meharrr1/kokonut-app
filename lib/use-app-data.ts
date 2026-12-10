@@ -137,6 +137,15 @@ export function useAppData(today: string) {
     []
   )
 
+  const removePeriodStart = useCallback(
+    (date: string) =>
+      setData((d) => ({
+        ...d,
+        cycle: { ...d.cycle, starts: d.cycle.starts.filter((s) => s !== date) },
+      })),
+    []
+  )
+
   const updateDayLog = useCallback(
     (date: string, patch: Partial<DayLog>) =>
       setData((d) => ({
@@ -172,6 +181,7 @@ export function useAppData(today: string) {
     addDeadline,
     removeDeadline,
     logPeriodStart,
+    removePeriodStart,
     updateDayLog,
   }
 }
