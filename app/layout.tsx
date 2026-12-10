@@ -1,3 +1,4 @@
+import type { Metadata, Viewport } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 
 import "./globals.css"
@@ -11,6 +12,15 @@ const fontMono = Geist_Mono({
   variable: "--font-mono",
 })
 
+export const metadata: Metadata = {
+  title: "Daily",
+  description: "Tasks, chores, deadlines, cycle and gym in one place.",
+}
+
+export const viewport: Viewport = {
+  themeColor: "#09090b",
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -23,7 +33,7 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider defaultTheme="dark" enableSystem={false}>{children}</ThemeProvider>
       </body>
     </html>
   )
