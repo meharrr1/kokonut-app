@@ -14,13 +14,13 @@ import {
 import { dayInfo } from "@/lib/insights"
 import {
   HORMONES,
-  PHASE_GRADIENT,
   dayColor,
   hormoneLevels,
   moonPath,
   moonPhaseFor,
   smoothPath,
 } from "@/lib/spectrum"
+import { hormoneColors, usePalette } from "@/lib/palette"
 import type { CycleSettings } from "@/lib/types"
 import { cn } from "@/lib/utils"
 
@@ -54,7 +54,7 @@ const STARS = Array.from({ length: 70 }, (_, i) => {
     s: 0.6 + r(3) * 1.4,
     d: 2 + r(4) * 4,
     o: r(5) * 3,
-    hue: r(6) > 0.75 ? "#ff7aa2" : r(6) > 0.5 ? "#b9a6ff" : "#ffffff",
+    hue: r(6) > 0.75 ? "#ff7aa2" : r(6) > 0.5 ? "#b9a6ff" : "var(--k-star)",
   }
 })
 
@@ -137,6 +137,7 @@ export function PhaseRing({
   selected: string
   onSelect: (d: string) => void
 }) {
+  const pal = usePalette()
   const len = status.cycleLength
   const R = 128
   const r = Math.min(9, ((Math.PI * R) / len) * 0.55)
@@ -151,7 +152,7 @@ export function PhaseRing({
           const a = -Math.PI / 2 - (2 * Math.PI * (d - 1)) / len
           const x = R * Math.cos(a)
           const y = R * Math.sin(a)
-          const color = dayColor(d, len, cycle.periodLength)
+          const color = dayColor(d, len, cycle.periodLength, pal.phase)
           const isToday = d === status.day
           const isSel = d === selDay
           const date = addDays(status.lastStart, d - 1)
@@ -178,7 +179,7 @@ export function PhaseRing({
                 <motion.circle
                   r={r + 5.5}
                   fill="none"
-                  stroke="#f3e9d7"
+                  style={{ stroke: "var(--k-cream)" }}
                   strokeWidth={1.6}
                   animate={{ opacity: [0.6, 1, 0.6] }}
                   transition={{ duration: 2.4, repeat: Infinity }}
@@ -188,7 +189,7 @@ export function PhaseRing({
                 <circle
                   r={r + 5.5}
                   fill="none"
-                  stroke="#f3e9d7"
+                  style={{ stroke: "var(--k-cream)" }}
                   strokeOpacity={0.5}
                   strokeDasharray="2 3"
                 />
@@ -241,6 +242,7 @@ export function HormoneStrip({
   logged: Set<string>
   predicted: Set<string>
 }) {
+  const pal = usePalette()
   const uid = useId().replace(/:/g, "")
   const from = addDays(today, -21)
   const days = Array.from({ length: 50 }, (_, i) => addDays(from, i))
@@ -276,7 +278,7 @@ export function HormoneStrip({
       }
     })
     if (cur.length) segs.push(cur)
-    return { ...h, segs }
+    return { ...h, color: hormoneColors(pal)[h.key], segs }
   })
 
   return (
@@ -293,7 +295,7 @@ export function HormoneStrip({
               const isToday = d === today
               const isSel = d === selected
               const color = info
-                ? dayColor(info.day, info.length, cycle.periodLength)
+                ? dayColor(info.day, info.length, cycle.periodLength, pal.phase)
                 : "#6b6880"
               const hasLog =
                 !!cycle.logs[d] &&
@@ -383,8 +385,8 @@ export function HormoneStrip({
                 x2={i * COL + COL / 2}
                 y1={0}
                 y2={CHART_H}
-                stroke="#f3e9d7"
-                strokeOpacity={0.06}
+                style={{ stroke: "var(--k-cream)" }}
+                strokeOpacity={0.08}
               />
             ))}
             {curves.map((c) =>
@@ -438,7 +440,10 @@ export function HormoneStrip({
           >
             <span
               className="h-[2px] w-3 rounded-full"
-              style={{ background: h.color, boxShadow: `0 0 6px ${h.color}` }}
+              style={{
+                background: hormoneColors(pal)[h.key],
+                boxShadow: `0 0 6px ${hormoneColors(pal)[h.key]}`,
+              }}
             />
             {h.label}
           </span>
@@ -450,7 +455,8 @@ export function HormoneStrip({
 
 /** A soft glowing orb in the phase's colours, with a small moon orbiting it. */
 export function PhaseOrb({ phase, size = 150 }: { phase: Phase; size?: number }) {
-  const [a, b] = PHASE_GRADIENT[phase]
+  const pal = usePalette()
+  const [a, b] = pal.phase[phase]
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <motion.div

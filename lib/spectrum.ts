@@ -5,13 +5,6 @@
  */
 import type { Phase } from "@/lib/cycle"
 
-export const PHASE_GRADIENT: Record<Phase, [string, string]> = {
-  menstrual: ["#ff2d55", "#ff7aa2"],
-  follicular: ["#ff8a3d", "#ffd166"],
-  ovulatory: ["#9be07a", "#2ed3b7"],
-  luteal: ["#4d8bff", "#a64dff"],
-}
-
 export const PHASE_NAME: Record<Phase, string> = {
   menstrual: "Period",
   follicular: "Follicular",
@@ -28,22 +21,27 @@ function mix(a: string, b: string, t: number) {
   const A = hexToRgb(a)
   const B = hexToRgb(b)
   const c = A.map((v, i) => Math.round(v + (B[i] - v) * t))
-  return `rgb(${c[0]},${c[1]},${c[2]})`
+  return `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`
 }
 
-/** The spectrum colour of a cycle day. */
-export function dayColor(day: number, length: number, periodLength: number) {
+/** The spectrum colour of a cycle day, built from a palette's phase colours. */
+export function dayColor(
+  day: number,
+  length: number,
+  periodLength: number,
+  phase: Record<Phase, [string, string]>
+) {
   const ov = length - 14
+  const { menstrual: m, follicular: f, ovulatory: o, luteal: l } = phase
   const stops: [number, string][] = [
-    [1, "#ff2d55"],
-    [periodLength, "#ff4f8b"],
-    [periodLength + (ov - periodLength) * 0.45, "#ff8a3d"],
-    [ov - 3, "#ffd166"],
-    [ov - 1, "#9be07a"],
-    [ov + 1, "#2ed3b7"],
-    [ov + 5, "#4d8bff"],
-    [length - 4, "#6b5cff"],
-    [length, "#b44dff"],
+    [1, m[0]],
+    [periodLength, m[1]],
+    [periodLength + (ov - periodLength) * 0.45, f[0]],
+    [ov - 3, f[1]],
+    [ov - 1, o[0]],
+    [ov + 1, o[1]],
+    [ov + 5, l[0]],
+    [length, l[1]],
   ]
   if (day <= stops[0][0]) return stops[0][1]
   for (let i = 1; i < stops.length; i++) {
@@ -74,11 +72,11 @@ export function moonPath(r: number, p: number) {
 }
 
 export const HORMONES = [
-  { key: "estrogen", label: "Estrogen", color: "#ff3d6e" },
-  { key: "progesterone", label: "Progesterone", color: "#7a5cff" },
-  { key: "lh", label: "LH", color: "#2ed3b7" },
-  { key: "fsh", label: "FSH", color: "#ff9a3d" },
-  { key: "testosterone", label: "Testosterone", color: "#ffd166" },
+  { key: "estrogen", label: "Estrogen" },
+  { key: "progesterone", label: "Progesterone" },
+  { key: "lh", label: "LH" },
+  { key: "fsh", label: "FSH" },
+  { key: "testosterone", label: "Testosterone" },
 ] as const
 
 export type HormoneKey = (typeof HORMONES)[number]["key"]

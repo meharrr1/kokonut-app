@@ -1,6 +1,12 @@
 "use client"
 
-import { Brain, ChevronLeft, ChevronRight, Dumbbell, HeartPulse } from "lucide-react"
+import {
+  Brain,
+  ChevronLeft,
+  ChevronRight,
+  Dumbbell,
+  HeartPulse,
+} from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import { useId, useState } from "react"
 
@@ -32,13 +38,8 @@ import {
   symptomPatterns,
   type Windows,
 } from "@/lib/insights"
-import {
-  PHASE_GRADIENT,
-  PHASE_NAME,
-  dayColor,
-  moonPhaseFor,
-  smoothPath,
-} from "@/lib/spectrum"
+import { PHASE_NAME, dayColor, moonPhaseFor, smoothPath } from "@/lib/spectrum"
+import { usePalette } from "@/lib/palette"
 import type { CycleSettings, Flow } from "@/lib/types"
 import { EMPTY_LOG, type AppActions } from "@/lib/use-app-data"
 import { cn } from "@/lib/utils"
@@ -50,12 +51,13 @@ const FLOWS: { id: Flow; label: string; fill: number }[] = [
   { id: "medium", label: "Medium", fill: 0.62 },
   { id: "heavy", label: "Heavy", fill: 0.9 },
 ]
-const MOODS: { id: string; colors: [string, string] }[] = [
-  { id: "Good", colors: ["#ffd166", "#ff8a3d"] },
-  { id: "Calm", colors: ["#2ed3b7", "#4d8bff"] },
-  { id: "Low", colors: ["#6b5cff", "#2a1d66"] },
-  { id: "Irritable", colors: ["#ff2d55", "#ff8a3d"] },
-  { id: "Anxious", colors: ["#ff7aa2", "#a64dff"] },
+/** Each mood borrows a phase's colours, so moods follow the palette. */
+const MOODS: { id: string; phase: Phase; flip?: boolean }[] = [
+  { id: "Good", phase: "follicular", flip: true },
+  { id: "Calm", phase: "ovulatory" },
+  { id: "Low", phase: "luteal" },
+  { id: "Irritable", phase: "menstrual" },
+  { id: "Anxious", phase: "luteal", flip: true },
 ]
 const SYMPTOMS = [
   "Cramps",
@@ -85,7 +87,7 @@ export function CyclePanel({
 }) {
   const [view, setView] = useState<View>("today")
   return (
-    <div className="relative flex flex-col gap-8 overflow-hidden rounded-[2rem] bg-night px-5 pt-5 pb-10 ring-1 ring-white/[0.06]">
+    <div className="relative flex flex-col gap-8 overflow-hidden rounded-[2rem] bg-night bg-[radial-gradient(120%_50%_at_15%_0%,var(--k-haze),transparent_70%)] px-5 pt-5 pb-10 ring-1 ring-white/[0.06]">
       <Starfield />
       <div className="relative mx-auto flex gap-1 rounded-full bg-white/[0.04] p-1">
         {(["today", "insights", "calendar"] as const).map((v) => (
@@ -143,6 +145,7 @@ function TodayView({
   today: string
   actions: CycleActions
 }) {
+  const pal = usePalette()
   const status = cycleStatus(cycle, today)
   const [selected, setSelected] = useState(today)
   const windows = status ? cycleWindows(status) : null
@@ -197,7 +200,7 @@ function TodayView({
         <div className="grid grid-cols-4 gap-1.5">
           {PHASES.map((p) => {
             const on = p === phase
-            const [a, b] = PHASE_GRADIENT[p]
+            const [a, b] = pal.phase[p]
             return (
               <span
                 key={p}
@@ -262,6 +265,7 @@ function TodayView({
 }
 
 function EmptyRing() {
+  const pal = usePalette()
   const len = 28
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[300px]">
@@ -279,7 +283,7 @@ function EmptyRing() {
               <MoonGlyph
                 r={8}
                 phase={moonPhaseFor(i + 1, len)}
-                color={dayColor(i + 1, len, 5)}
+                color={dayColor(i + 1, len, 5, pal.phase)}
                 dim
               />
             </motion.g>
@@ -353,6 +357,7 @@ function Forecast({
 
 /** Current phase: a glowing orb, its name, and Mind / Body / Gym notes. */
 function PhaseCard({ phase }: { phase: Phase }) {
+  const pal = usePalette()
   const [open, setOpen] = useState<"mind" | "body" | "gym">("mind")
   const info = PHASE_INFO[phase]
   const tiles = [
@@ -360,7 +365,7 @@ function PhaseCard({ phase }: { phase: Phase }) {
     { id: "body" as const, label: "Body", icon: HeartPulse, text: info.body },
     { id: "gym" as const, label: "Gym", icon: Dumbbell, text: info.gym },
   ]
-  const [a] = PHASE_GRADIENT[phase]
+  const [a] = pal.phase[phase]
   return (
     <div className="flex flex-col items-center text-center">
       <Mono>Current phase</Mono>
@@ -425,6 +430,7 @@ function LogSection({
   onBack: () => void
   actions: CycleActions
 }) {
+  const pal = usePalette()
   const log = { ...EMPTY_LOG, ...cycle.logs[selected] }
   const isStart = cycle.starts.includes(selected)
   const isToday = selected === today
@@ -462,9 +468,14 @@ function LogSection({
                 actions.logPeriodStart(selected)
                 if (log.flow === "none") set({ flow: "medium" })
               }}
-              className="rounded-full bg-[linear-gradient(100deg,#ffe3ea,#f3e9d7_45%,#e6dcff)] px-6 py-3 text-sm font-medium text-night shadow-[0_0_30px_-4px_rgba(255,77,140,0.75),0_0_60px_-10px_rgba(166,77,255,0.6)] disabled:opacity-40"
+              className="rounded-full bg-cream px-6 py-3 text-sm font-medium text-night disabled:opacity-40"
+              style={{
+                boxShadow: `0 0 30px -4px ${pal.phase.menstrual[1]}, 0 0 60px -10px ${pal.phase.luteal[1]}`,
+              }}
             >
-              {isToday ? "My period started today" : "My period started this day"}
+              {isToday
+                ? "My period started today"
+                : "My period started this day"}
             </motion.button>
           )}
         </div>
@@ -485,23 +496,28 @@ function LogSection({
       </TileRow>
 
       <TileRow label="Feelings">
-        {MOODS.map((m) => (
-          <Tile
-            key={m.id}
-            label={m.id}
-            active={log.mood === m.id}
-            glow={m.colors[0]}
-            onClick={() => set({ mood: log.mood === m.id ? null : m.id })}
-          >
-            <span
-              className="size-7 rounded-full blur-[1.5px]"
-              style={{
-                background: `radial-gradient(circle at 35% 30%, ${m.colors[0]}, ${m.colors[1]} 75%)`,
-                boxShadow: `0 0 14px ${m.colors[0]}88`,
-              }}
-            />
-          </Tile>
-        ))}
+        {MOODS.map((m) => {
+          const [c0, c1] = m.flip
+            ? [...pal.phase[m.phase]].reverse()
+            : pal.phase[m.phase]
+          return (
+            <Tile
+              key={m.id}
+              label={m.id}
+              active={log.mood === m.id}
+              glow={c0}
+              onClick={() => set({ mood: log.mood === m.id ? null : m.id })}
+            >
+              <span
+                className="size-7 rounded-full blur-[1.5px]"
+                style={{
+                  background: `radial-gradient(circle at 35% 30%, ${c1}, ${c0} 75%)`,
+                  boxShadow: `0 0 14px ${c0}88`,
+                }}
+              />
+            </Tile>
+          )
+        })}
       </TileRow>
 
       <div>
@@ -510,7 +526,13 @@ function LogSection({
           <span className="text-xs text-cream/40">Drained</span>
           <div className="flex flex-1 gap-1.5">
             {[1, 2, 3, 4, 5].map((n) => {
-              const color = ["#6b5cff", "#4d8bff", "#2ed3b7", "#9be07a", "#ffd166"][n - 1]
+              const color = [
+                pal.phase.luteal[0],
+                pal.phase.luteal[1],
+                pal.phase.ovulatory[0],
+                pal.phase.ovulatory[1],
+                pal.phase.follicular[1],
+              ][n - 1]
               const on = log.energy !== null && n <= log.energy
               return (
                 <button
@@ -524,7 +546,9 @@ function LogSection({
                   <span
                     className="block h-1.5 rounded-full transition-all duration-300"
                     style={{
-                      background: on ? color : "rgba(243,233,215,0.1)",
+                      background: on
+                        ? color
+                        : "color-mix(in srgb, var(--k-cream) 12%, transparent)",
                       boxShadow: on ? `0 0 12px ${color}` : undefined,
                     }}
                   />
@@ -637,7 +661,8 @@ function Tile({
 /** A droplet filled to a level, in the period gradient. */
 function Droplet({ fill }: { fill: number }) {
   const id = useId().replace(/:/g, "")
-  const d = "M12 2.5C12 2.5 4.5 11.5 4.5 18a7.5 7.5 0 0 0 15 0C19.5 11.5 12 2.5 12 2.5Z"
+  const d =
+    "M12 2.5C12 2.5 4.5 11.5 4.5 18a7.5 7.5 0 0 0 15 0C19.5 11.5 12 2.5 12 2.5Z"
   return (
     <svg viewBox="0 0 24 28" className="h-8 w-7 overflow-visible">
       <defs>
@@ -703,6 +728,7 @@ function InsightsView({
   cycle: CycleSettings
   today: string
 }) {
+  const pal = usePalette()
   const stats = cycleStats(cycle)
   const patterns = symptomPatterns(cycle, today)
   const moods = moodByPhase(cycle, today)
@@ -749,7 +775,7 @@ function InsightsView({
         {patterns.length ? (
           <ul className="flex flex-col gap-2">
             {patterns.map((p) => {
-              const [a, b] = PHASE_GRADIENT[p.phase]
+              const [a, b] = pal.phase[p.phase]
               return (
                 <li
                   key={p.symptom}
@@ -805,6 +831,7 @@ function EnergyWave({
   moods: ReturnType<typeof moodByPhase>
   hasMood: boolean
 }) {
+  const pal = usePalette()
   const uid = useId().replace(/:/g, "")
   const W = 320
   const H = 140
@@ -832,7 +859,7 @@ function EnergyWave({
                   <stop
                     key={p}
                     offset={`${(i / 3) * 100}%`}
-                    stopColor={PHASE_GRADIENT[p][0]}
+                    stopColor={pal.phase[p][0]}
                   />
                 ))}
               </linearGradient>
@@ -903,6 +930,7 @@ function CalendarView({
   cycle: CycleSettings
   today: string
 }) {
+  const pal = usePalette()
   const [month, setMonth] = useState(() => today.slice(0, 7))
   const first = `${month}-01`
   const firstDate = fromISODate(first)
@@ -974,7 +1002,7 @@ function CalendarView({
             const d = addDays(first, i)
             const info = dayInfo(cycle, d)
             const color = info
-              ? dayColor(info.day, info.length, cycle.periodLength)
+              ? dayColor(info.day, info.length, cycle.periodLength, pal.phase)
               : "#6b6880"
             const isLogged = logged.has(d)
             const isPred = predicted.has(d)
@@ -1052,7 +1080,8 @@ function CalendarView({
                           background: dayColor(
                             i + 1,
                             c.length ?? Math.max(len, 21),
-                            c.periodLength
+                            c.periodLength,
+                            pal.phase
                           ),
                         }}
                       />

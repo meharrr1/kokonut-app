@@ -136,61 +136,76 @@
     }
 }
 /*
- * Colour palettes. "midnight" is the default; set data-palette on <html>
- * to switch. Cycle colours (the red-to-violet spectrum) stay the same.
+ * Colour palettes: surfaces and text. Set data-palette on a wrapper to
+ * switch; the cycle colours for each palette live in lib/palette.ts.
  */
-:root {
+:root,
+[data-palette="midnight"] {
   --k-ink: #000000;
   --k-night: #0c071d;
   --k-dusk: #150d2c;
   --k-haze: #201640;
   --k-cream: #f3e9d7;
   --k-accent: #ff7aa2;
+  --k-star: #ffffff;
+  --k-grain: 0.05;
   --k-aurora-1: rgba(166, 77, 255, 0.22);
   --k-aurora-2: rgba(255, 45, 85, 0.16);
   --k-aurora-3: rgba(255, 138, 61, 0.12);
 }
+/* Pin 1: aubergine velvet, glossy olive. */
 [data-palette="aubergine"] {
-  --k-ink: #12060f;
-  --k-night: #210b1c;
-  --k-dusk: #2e1128;
-  --k-haze: #3d1735;
-  --k-cream: #f4e7ec;
-  --k-accent: #b5c42e;
-  --k-aurora-1: rgba(140, 40, 110, 0.4);
-  --k-aurora-2: rgba(120, 140, 20, 0.2);
-  --k-aurora-3: rgba(90, 20, 70, 0.3);
+  --k-ink: #1c0818;
+  --k-night: #2c0e26;
+  --k-dusk: #3b1433;
+  --k-haze: #4d1b43;
+  --k-cream: #f7e8ef;
+  --k-accent: #c6d63a;
+  --k-star: #f2c6dc;
+  --k-grain: 0.09;
+  --k-aurora-1: rgba(170, 50, 140, 0.45);
+  --k-aurora-2: rgba(160, 180, 30, 0.28);
+  --k-aurora-3: rgba(110, 20, 80, 0.5);
 }
-[data-palette="saffron"] {
-  --k-ink: #1b1728;
-  --k-night: #2c263f;
-  --k-dusk: #363052;
-  --k-haze: #433b66;
-  --k-cream: #fbf1dc;
+/* Olive green as the surface, aubergine and saffron as the jewels. */
+[data-palette="olive"] {
+  --k-ink: #262c07;
+  --k-night: #3a420c;
+  --k-dusk: #4a5411;
+  --k-haze: #5a6616;
+  --k-cream: #faf5df;
   --k-accent: #f8c662;
-  --k-aurora-1: rgba(89, 80, 130, 0.5);
-  --k-aurora-2: rgba(65, 100, 74, 0.35);
-  --k-aurora-3: rgba(248, 198, 98, 0.14);
+  --k-star: #f9f3c8;
+  --k-grain: 0.1;
+  --k-aurora-1: rgba(248, 198, 98, 0.25);
+  --k-aurora-2: rgba(110, 20, 80, 0.45);
+  --k-aurora-3: rgba(210, 230, 80, 0.18);
 }
+/* Light: saffron cream with aubergine ink. */
+[data-palette="cream"] {
+  --k-ink: #f1e4c6;
+  --k-night: #fbf4e4;
+  --k-dusk: #f2e6cb;
+  --k-haze: #e8d6ae;
+  --k-cream: #2c0e26;
+  --k-accent: #6b7a12;
+  --k-star: #c79a2e;
+  --k-grain: 0.08;
+  --k-aurora-1: rgba(248, 198, 98, 0.7);
+  --k-aurora-2: rgba(150, 40, 110, 0.18);
+  --k-aurora-3: rgba(130, 150, 20, 0.22);
+}
+/* Pin 2: dark and hunter green, ultra violet, saffron. */
 [data-palette="forest"] {
-  --k-ink: #0f1d11;
-  --k-night: #18291a;
-  --k-dusk: #213722;
-  --k-haze: #2c4630;
-  --k-cream: #f3ead2;
+  --k-ink: #142616;
+  --k-night: #1d3320;
+  --k-dusk: #26422a;
+  --k-haze: #315336;
+  --k-cream: #f8efd6;
   --k-accent: #f8c662;
-  --k-aurora-1: rgba(65, 100, 74, 0.45);
-  --k-aurora-2: rgba(89, 80, 130, 0.35);
-  --k-aurora-3: rgba(120, 30, 80, 0.22);
-}
-[data-palette="plum-noir"] {
-  --k-ink: #000000;
-  --k-night: #1a0915;
-  --k-dusk: #26101f;
-  --k-haze: #34152b;
-  --k-cream: #f4e7ec;
-  --k-accent: #a7b83a;
-  --k-aurora-1: rgba(110, 30, 90, 0.32);
-  --k-aurora-2: rgba(110, 130, 20, 0.16);
-  --k-aurora-3: rgba(60, 10, 50, 0.3);
+  --k-star: #fbe7b0;
+  --k-grain: 0.09;
+  --k-aurora-1: rgba(89, 80, 130, 0.55);
+  --k-aurora-2: rgba(248, 198, 98, 0.18);
+  --k-aurora-3: rgba(65, 100, 74, 0.6);
 }
