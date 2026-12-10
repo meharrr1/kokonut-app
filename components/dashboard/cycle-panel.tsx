@@ -312,6 +312,7 @@ function Forecast({
   windows: Windows
   today: string
 }) {
+  const pal = usePalette()
   const items: { text: string; color: string }[] = []
   const inRange = (a: string, b: string) => today >= a && today <= b
   if (inRange(windows.fertileStart, windows.fertileEnd)) {
@@ -320,20 +321,20 @@ function Forecast({
         windows.ovulation === today
           ? "Ovulation likely today"
           : "Fertile window",
-      color: "#9be07a",
+      color: pal.phase.ovulatory[1],
     })
   } else if (today < windows.fertileStart) {
     items.push({
       text: `Fertile ${relativeDays(diffDays(today, windows.fertileStart)).toLowerCase()}`,
-      color: "#9be07a",
+      color: pal.phase.ovulatory[1],
     })
   }
   if (inRange(windows.pmsStart, windows.pmsEnd)) {
-    items.push({ text: "PMS days, go gently", color: "#a64dff" })
+    items.push({ text: "PMS days, go gently", color: pal.phase.luteal[1] })
   } else if (today < windows.pmsStart && !status.late) {
     items.push({
       text: `PMS ${relativeDays(diffDays(today, windows.pmsStart)).toLowerCase()}`,
-      color: "#a64dff",
+      color: pal.phase.luteal[1],
     })
   }
   if (!items.length) return null
@@ -660,6 +661,7 @@ function Tile({
 
 /** A droplet filled to a level, in the period gradient. */
 function Droplet({ fill }: { fill: number }) {
+  const pal = usePalette()
   const id = useId().replace(/:/g, "")
   const d =
     "M12 2.5C12 2.5 4.5 11.5 4.5 18a7.5 7.5 0 0 0 15 0C19.5 11.5 12 2.5 12 2.5Z"
@@ -667,8 +669,8 @@ function Droplet({ fill }: { fill: number }) {
     <svg viewBox="0 0 24 28" className="h-8 w-7 overflow-visible">
       <defs>
         <linearGradient id={`${id}g`} x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#c44dff" />
-          <stop offset="100%" stopColor="#ff4f3d" />
+          <stop offset="0%" stopColor={pal.phase.luteal[1]} />
+          <stop offset="100%" stopColor={pal.phase.menstrual[0]} />
         </linearGradient>
         <linearGradient id={`${id}t`} x1="0" x2="0" y1="0" y2="1">
           <stop offset="0%" stopColor="#6b3d9a" stopOpacity="0.1" />

@@ -209,3 +209,25 @@
   --k-aurora-2: rgba(248, 198, 98, 0.18);
   --k-aurora-3: rgba(65, 100, 74, 0.6);
 }
+
+/* Calm: one quiet aubergine base, muted accents, no glow. */
+[data-palette="calm"] {
+  --k-ink: #120e11;
+  --k-night: #1a1419;
+  --k-dusk: #221a20;
+  --k-haze: #2c2229;
+  --k-cream: #eee4e6;
+  --k-accent: #bcc184;
+  --k-star: #d8c8d0;
+  --k-grain: 0.05;
+  --k-aurora-1: rgba(120, 60, 100, 0.16);
+  --k-aurora-2: rgba(150, 160, 90, 0.06);
+  --k-aurora-3: transparent;
+}
+[data-palette="calm"] [style*="drop-shadow"] {
+  filter: none !important;
+}
+[data-palette="calm"] [style*="box-shadow"],
+[data-palette="calm"] [class*="shadow-"] {
+  box-shadow: none !important;
+}

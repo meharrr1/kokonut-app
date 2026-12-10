@@ -474,7 +474,7 @@ export function PhaseOrb({ phase, size = 150 }: { phase: Phase; size?: number })
         transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
       >
         <span
-          className="absolute top-[18%] right-[16%] size-3.5 rounded-full bg-[#1a1033] shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
+          className="absolute top-[18%] right-[16%] size-3.5 rounded-full bg-ink ring-1 ring-cream/10"
         />
       </motion.div>
     </div>

@@ -6,7 +6,13 @@ import { createContext, useContext } from "react"
 
 import type { Phase } from "@/lib/cycle"
 
-export type PaletteId = "midnight" | "aubergine" | "olive" | "cream" | "forest"
+export type PaletteId =
+  | "calm"
+  | "midnight"
+  | "aubergine"
+  | "olive"
+  | "cream"
+  | "forest"
 
 export interface Palette {
   id: PaletteId
@@ -16,6 +22,17 @@ export interface Palette {
 }
 
 export const PALETTES: Record<PaletteId, Palette> = {
+  // Muted: every cycle colour shares the same softness and lightness.
+  calm: {
+    id: "calm",
+    name: "Calm Aubergine",
+    phase: {
+      menstrual: ["#b8687e", "#cf8c9d"],
+      follicular: ["#a6879f", "#c2a7bb"],
+      ovulatory: ["#9da35f", "#bcc184"],
+      luteal: ["#7c7299", "#9d94b8"],
+    },
+  },
   midnight: {
     id: "midnight",
     name: "Midnight",
