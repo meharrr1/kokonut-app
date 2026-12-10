@@ -97,7 +97,7 @@ export function cycleWindows(status: CycleStatus): Windows {
 export function dayInfo(
   settings: CycleSettings,
   date: string
-): { day: number; phase: Phase } | null {
+): { day: number; phase: Phase; length: number } | null {
   const starts = [...settings.starts].sort()
   const length = averageCycleLength(settings)
   const before = starts.filter((s) => s <= date)
@@ -112,7 +112,11 @@ export function dayInfo(
     start = addDays(start, k * length)
     day = diffDays(start, date) + 1
   }
-  return { day, phase: phaseForDay(day, cycleLen, settings.periodLength) }
+  return {
+    day,
+    phase: phaseForDay(day, cycleLen, settings.periodLength),
+    length: cycleLen,
+  }
 }
 
 export interface SymptomPattern {

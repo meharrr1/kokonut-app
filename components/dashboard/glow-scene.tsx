@@ -49,11 +49,11 @@ export function GlowScene({
           exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
           transition={{ duration: 0.35 }}
         >
-          <p className="text-[11px] tracking-[0.3em] text-zinc-500 uppercase">
+          <p className="font-label text-[11px] font-bold tracking-[0.3em] text-cream/70 uppercase">
             {label}
           </p>
           <div
-            className={`mt-2 font-display leading-[1.05] text-zinc-50 ${titleClassName}`}
+            className={`mt-2 font-display font-medium leading-[1.05] text-cream ${titleClassName}`}
           >
             {title}
           </div>
@@ -67,7 +67,7 @@ export function GlowScene({
 /** Quiet uppercase caption used under the scenes. */
 export function Caption({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-3 text-[11px] tracking-widest text-zinc-600 uppercase">
+    <p className="mb-3 font-label text-[11px] font-bold tracking-[0.25em] text-cream/60 uppercase">
       {children}
     </p>
   )

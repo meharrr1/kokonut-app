@@ -103,62 +103,68 @@ function DashboardInner() {
   ]
 
   return (
-    <main className="relative min-h-svh overflow-hidden bg-black text-zinc-100">
+    <main className="relative min-h-svh overflow-hidden bg-black text-cream">
+      <Backdrop />
       <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:py-14">
         <header className="lg:sticky lg:top-14">
           <motion.p
-            className="text-sm text-zinc-500"
+            className="font-label text-[11px] font-bold tracking-[0.28em] text-cream/55 uppercase"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
           >
             {formatLong(today)}
           </motion.p>
           <h1
-            className="mt-1 font-display text-6xl leading-[0.95] sm:text-7xl"
+            className="mt-3 font-display text-6xl font-medium leading-[0.95] tracking-tight sm:text-7xl"
             aria-label={greeting()}
           >
             {greeting()
-              .split("")
-              .map((c, i) => (
-                <motion.span
-                  key={i}
-                  aria-hidden="true"
-                  className="inline-block"
-                  initial={{ opacity: 0, y: 40, rotate: 12 }}
-                  animate={{ opacity: 1, y: 0, rotate: 0 }}
-                  whileHover={{ y: -8, color: "#bef264" }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 300,
-                    damping: 18,
-                    delay: i * 0.035,
-                  }}
-                >
-                  {c === " " ? " " : c}
-                </motion.span>
+              .split(" ")
+              .map((word, w, words) => (
+                <span key={w} className="inline-block whitespace-nowrap">
+                  {word.split("").map((c, i) => (
+                    <motion.span
+                      key={i}
+                      aria-hidden="true"
+                      className="inline-block"
+                      initial={{ opacity: 0, y: 40, rotate: 12 }}
+                      animate={{ opacity: 1, y: 0, rotate: 0 }}
+                      whileHover={{ y: -8, color: "#ff7aa2" }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 18,
+                        delay: (w * 6 + i) * 0.035,
+                      }}
+                    >
+                      {c}
+                    </motion.span>
+                  ))}
+                  {w < words.length - 1 && "\u00a0"}
+                </span>
               ))}
           </h1>
           <motion.p
-            className="mt-6 max-w-md text-lg leading-relaxed text-zinc-400"
+            className="mt-6 max-w-md text-lg leading-relaxed text-cream/60"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.5 }}
           >
             It&apos;s{" "}
-            <Hl onGo={setTab} to="gym" color="#bef264">
+            <Hl onGo={setTab} to="gym" color="#9be07a">
               {gymToday.rest ? "a rest day" : `${gymToday.focus} day`}
             </Hl>
             {cycle && (
               <>
                 , you&apos;re on{" "}
-                <Hl onGo={setTab} to="cycle" color="#fb7185">
+                <Hl onGo={setTab} to="cycle" color="#ff7aa2">
                   cycle day {cycle.day}
                 </Hl>{" "}
                 ({PHASE_INFO[cycle.phase].label.toLowerCase()})
               </>
             )}
             , with{" "}
-            <Hl onGo={setTab} to="tasks" color="#22d3ee">
+            <Hl onGo={setTab} to="tasks" color="#8fb5ff">
               {left === 0
                 ? "nothing"
                 : `${left} ${left === 1 ? "thing" : "things"}`}
@@ -168,7 +174,7 @@ function DashboardInner() {
               <>
                 {" "}
                 and{" "}
-                <Hl onGo={setTab} to="deadlines" color="#fb923c">
+                <Hl onGo={setTab} to="deadlines" color="#ffb26b">
                   {next.title}
                 </Hl>{" "}
                 {diffDays(today, next.due) < 0
@@ -190,8 +196,8 @@ function DashboardInner() {
             value={tab}
             onChange={setTab}
             label="Sections"
-            activeColor="bg-white"
-            activeTextColor="text-black"
+            activeColor="bg-cream"
+            activeTextColor="text-night"
             className="max-w-none [&>div:first-child>div]:bg-white/[0.05] [&>div:last-child]:border-transparent [&>div:last-child]:bg-transparent"
           />
         </motion.div>
@@ -221,5 +227,15 @@ function Hl({
     >
       {children}
     </button>
+  )
+}
+
+/** Black sky with a faint aurora low on the page, as in a night-sky photo. */
+function Backdrop() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0">
+      <div className="absolute inset-x-0 bottom-0 h-[55vh] bg-[radial-gradient(60%_80%_at_20%_100%,rgba(166,77,255,0.22),transparent_70%),radial-gradient(50%_70%_at_80%_100%,rgba(255,45,85,0.16),transparent_70%),radial-gradient(40%_60%_at_55%_100%,rgba(255,138,61,0.12),transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(1px_1px_at_12%_18%,rgba(255,255,255,0.7),transparent),radial-gradient(1px_1px_at_72%_12%,rgba(255,255,255,0.5),transparent),radial-gradient(1px_1px_at_38%_42%,rgba(255,122,162,0.6),transparent),radial-gradient(1px_1px_at_88%_58%,rgba(185,166,255,0.6),transparent),radial-gradient(1px_1px_at_22%_76%,rgba(255,255,255,0.5),transparent),radial-gradient(1px_1px_at_60%_88%,rgba(255,255,255,0.4),transparent),radial-gradient(1px_1px_at_50%_8%,rgba(255,255,255,0.5),transparent),radial-gradient(1px_1px_at_93%_30%,rgba(255,255,255,0.4),transparent)]" />
+    </div>
   )
 }

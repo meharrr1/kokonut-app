@@ -1,17 +1,23 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google"
+import { Figtree, Fraunces, Geist_Mono, Space_Mono } from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
+const body = Figtree({ subsets: ["latin"], variable: "--font-sans" })
 
-const display = Instrument_Serif({
+const display = Fraunces({
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-instrument",
+  axes: ["opsz"],
+  variable: "--font-fraunces",
+})
+
+const label = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
 })
 
 const fontMono = Geist_Mono({
@@ -37,7 +43,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, display.variable, "font-sans", geist.variable)}
+      className={cn("antialiased", fontMono.variable, display.variable, label.variable, "font-sans", body.variable)}
     >
       <body>
         <ThemeProvider defaultTheme="dark" enableSystem={false}>{children}</ThemeProvider>
