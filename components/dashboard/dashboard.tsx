@@ -28,7 +28,7 @@ export function Dashboard() {
     () => true,
     () => false
   )
-  if (!mounted) return <div className="min-h-svh bg-black" />
+  if (!mounted) return <div className="min-h-svh bg-ink" />
   return (
     <MotionConfig reducedMotion="user">
       <DashboardInner />
@@ -103,7 +103,7 @@ function DashboardInner() {
   ]
 
   return (
-    <main className="relative min-h-svh overflow-hidden bg-black text-cream">
+    <main className="relative min-h-svh overflow-hidden bg-ink text-cream transition-colors duration-700">
       <Backdrop />
       <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:py-14">
         <header className="lg:sticky lg:top-14">
@@ -129,7 +129,7 @@ function DashboardInner() {
                       className="inline-block"
                       initial={{ opacity: 0, y: 40, rotate: 12 }}
                       animate={{ opacity: 1, y: 0, rotate: 0 }}
-                      whileHover={{ y: -8, color: "#ff7aa2" }}
+                      whileHover={{ y: -8, color: "var(--k-accent)" }}
                       transition={{
                         type: "spring",
                         stiffness: 300,
@@ -164,7 +164,7 @@ function DashboardInner() {
               </>
             )}
             , with{" "}
-            <Hl onGo={setTab} to="tasks" color="#8fb5ff">
+            <Hl onGo={setTab} to="tasks" color="var(--k-accent)">
               {left === 0
                 ? "nothing"
                 : `${left} ${left === 1 ? "thing" : "things"}`}
@@ -234,7 +234,7 @@ function Hl({
 function Backdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0">
-      <div className="absolute inset-x-0 bottom-0 h-[55vh] bg-[radial-gradient(60%_80%_at_20%_100%,rgba(166,77,255,0.22),transparent_70%),radial-gradient(50%_70%_at_80%_100%,rgba(255,45,85,0.16),transparent_70%),radial-gradient(40%_60%_at_55%_100%,rgba(255,138,61,0.12),transparent_70%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-[55vh] bg-[radial-gradient(60%_80%_at_20%_100%,var(--k-aurora-1),transparent_70%),radial-gradient(50%_70%_at_80%_100%,var(--k-aurora-2),transparent_70%),radial-gradient(40%_60%_at_55%_100%,var(--k-aurora-3),transparent_70%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(1px_1px_at_12%_18%,rgba(255,255,255,0.7),transparent),radial-gradient(1px_1px_at_72%_12%,rgba(255,255,255,0.5),transparent),radial-gradient(1px_1px_at_38%_42%,rgba(255,122,162,0.6),transparent),radial-gradient(1px_1px_at_88%_58%,rgba(185,166,255,0.6),transparent),radial-gradient(1px_1px_at_22%_76%,rgba(255,255,255,0.5),transparent),radial-gradient(1px_1px_at_60%_88%,rgba(255,255,255,0.4),transparent),radial-gradient(1px_1px_at_50%_8%,rgba(255,255,255,0.5),transparent),radial-gradient(1px_1px_at_93%_30%,rgba(255,255,255,0.4),transparent)]" />
     </div>
   )

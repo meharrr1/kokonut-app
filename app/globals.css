@@ -8,10 +8,12 @@
     --font-heading: var(--font-sans);
     --font-display: var(--font-fraunces);
     --font-label: var(--font-space-mono);
-    --color-cream: #f3e9d7;
-    --color-night: #0c071d;
-    --color-dusk: #150d2c;
-    --color-haze: #201640;
+    --color-cream: var(--k-cream);
+    --color-night: var(--k-night);
+    --color-dusk: var(--k-dusk);
+    --color-haze: var(--k-haze);
+    --color-ink: var(--k-ink);
+    --color-accent: var(--k-accent);
     --font-sans: var(--font-sans);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
@@ -132,4 +134,63 @@
   html {
     @apply font-sans;
     }
+}
+/*
+ * Colour palettes. "midnight" is the default; set data-palette on <html>
+ * to switch. Cycle colours (the red-to-violet spectrum) stay the same.
+ */
+:root {
+  --k-ink: #000000;
+  --k-night: #0c071d;
+  --k-dusk: #150d2c;
+  --k-haze: #201640;
+  --k-cream: #f3e9d7;
+  --k-accent: #ff7aa2;
+  --k-aurora-1: rgba(166, 77, 255, 0.22);
+  --k-aurora-2: rgba(255, 45, 85, 0.16);
+  --k-aurora-3: rgba(255, 138, 61, 0.12);
+}
+[data-palette="aubergine"] {
+  --k-ink: #12060f;
+  --k-night: #210b1c;
+  --k-dusk: #2e1128;
+  --k-haze: #3d1735;
+  --k-cream: #f4e7ec;
+  --k-accent: #b5c42e;
+  --k-aurora-1: rgba(140, 40, 110, 0.4);
+  --k-aurora-2: rgba(120, 140, 20, 0.2);
+  --k-aurora-3: rgba(90, 20, 70, 0.3);
+}
+[data-palette="saffron"] {
+  --k-ink: #1b1728;
+  --k-night: #2c263f;
+  --k-dusk: #363052;
+  --k-haze: #433b66;
+  --k-cream: #fbf1dc;
+  --k-accent: #f8c662;
+  --k-aurora-1: rgba(89, 80, 130, 0.5);
+  --k-aurora-2: rgba(65, 100, 74, 0.35);
+  --k-aurora-3: rgba(248, 198, 98, 0.14);
+}
+[data-palette="forest"] {
+  --k-ink: #0f1d11;
+  --k-night: #18291a;
+  --k-dusk: #213722;
+  --k-haze: #2c4630;
+  --k-cream: #f3ead2;
+  --k-accent: #f8c662;
+  --k-aurora-1: rgba(65, 100, 74, 0.45);
+  --k-aurora-2: rgba(89, 80, 130, 0.35);
+  --k-aurora-3: rgba(120, 30, 80, 0.22);
+}
+[data-palette="plum-noir"] {
+  --k-ink: #000000;
+  --k-night: #1a0915;
+  --k-dusk: #26101f;
+  --k-haze: #34152b;
+  --k-cream: #f4e7ec;
+  --k-accent: #a7b83a;
+  --k-aurora-1: rgba(110, 30, 90, 0.32);
+  --k-aurora-2: rgba(110, 130, 20, 0.16);
+  --k-aurora-3: rgba(60, 10, 50, 0.3);
 }
