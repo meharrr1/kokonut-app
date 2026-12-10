@@ -51,7 +51,7 @@ export function TasksPanel({
           title={tasks.length ? "All clear" : "Nothing yet"}
           sub={
             tasks.length
-              ? "Everything's done. Breathe. ✨"
+              ? "Everything's done. Breathe."
               : "Add your first task below."
           }
         />

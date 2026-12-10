@@ -13,7 +13,7 @@ export function GlowScene({
   sub,
   sceneKey,
   pulse = 6,
-  titleClassName = "text-4xl sm:text-5xl",
+  titleClassName = "text-5xl sm:text-6xl",
 }: {
   glow: string
   label: React.ReactNode
@@ -53,7 +53,7 @@ export function GlowScene({
             {label}
           </p>
           <div
-            className={`mt-2 font-semibold tracking-tight text-zinc-100 ${titleClassName}`}
+            className={`mt-2 font-display leading-[1.05] text-zinc-50 ${titleClassName}`}
           >
             {title}
           </div>

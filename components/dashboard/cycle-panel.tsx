@@ -42,14 +42,7 @@ const PHASE_COLOR: Record<Phase, string> = {
   luteal: "#a78bfa",
 }
 const FLOWS: Flow[] = ["none", "light", "medium", "heavy"]
-const MOODS = [
-  { e: "😊", l: "Good" },
-  { e: "😐", l: "Okay" },
-  { e: "😔", l: "Low" },
-  { e: "😤", l: "Irritable" },
-  { e: "😰", l: "Anxious" },
-]
-const MOOD_EMOJI = Object.fromEntries(MOODS.map((m) => [m.l, m.e]))
+const MOODS = ["Good", "Calm", "Low", "Irritable", "Anxious"]
 const SYMPTOMS = [
   "Cramps",
   "Bloating",
@@ -139,7 +132,7 @@ function TodayView({
               <p className="mt-6 text-[11px] tracking-[0.3em] text-zinc-500 uppercase">
                 {PHASE_INFO[status.phase].label} phase
               </p>
-              <p className="mt-1 text-5xl font-semibold tracking-tight text-zinc-100">
+              <p className="mt-1 font-display text-6xl text-zinc-50">
                 Day {status.day}
               </p>
               <p
@@ -156,7 +149,7 @@ function TodayView({
           ) : (
             <>
               <Moon lit={0.15} glow="rgba(196,181,253,0.25)" />
-              <p className="mt-6 text-3xl font-semibold text-zinc-100">
+              <p className="mt-6 font-display text-4xl text-zinc-50">
                 Your sky is empty
               </p>
               <p className="mt-2 max-w-xs text-sm text-zinc-500">
@@ -185,7 +178,6 @@ function TodayView({
             </p>
           )}
           <p className="mx-auto max-w-sm text-center text-sm text-zinc-400">
-            <span className="text-violet-200">✦ </span>
             {PHASE_INFO[status.phase].blurb}{" "}
             <span className="text-zinc-500">
               {PHASE_INFO[status.phase].gym}
@@ -217,7 +209,7 @@ function TodayView({
               className="rounded-full text-rose-300"
               onClick={() => actions.removePeriodStart(selected)}
             >
-              Period started this day ✦ · remove
+              Period started this day · remove
             </Button>
           ) : (
             <Button
@@ -236,33 +228,21 @@ function TodayView({
             </Button>
           )}
         </div>
-        <div className="flex justify-center gap-3">
-          {MOODS.map((m) => {
-            const on = log.mood === m.l
-            return (
-              <motion.button
-                key={m.l}
-                type="button"
-                aria-label={m.l}
-                aria-pressed={on}
-                onClick={() =>
-                  actions.updateDayLog(selected, { mood: on ? null : m.l })
-                }
-                animate={{
-                  scale: on ? 1.3 : 1,
-                  opacity: log.mood && !on ? 0.35 : 1,
-                }}
-                whileTap={{ scale: 0.85 }}
-                className={cn(
-                  "grid size-10 place-items-center rounded-full text-2xl",
-                  on && "shadow-[0_0_24px_rgba(196,181,253,0.45)]"
-                )}
-              >
-                {m.e}
-              </motion.button>
-            )
-          })}
-        </div>
+        <Row label="Mood">
+          {MOODS.map((m) => (
+            <Chip
+              key={m}
+              active={log.mood === m}
+              onClick={() =>
+                actions.updateDayLog(selected, {
+                  mood: log.mood === m ? null : m,
+                })
+              }
+            >
+              {m}
+            </Chip>
+          ))}
+        </Row>
         <Row label="Flow">
           {FLOWS.map((f) => (
             <Chip
@@ -286,14 +266,16 @@ function TodayView({
                   energy: log.energy === n ? null : n,
                 })
               }
-              className={cn(
-                "px-1 text-lg transition-all",
-                log.energy !== null && n <= log.energy
-                  ? "text-amber-200 drop-shadow-[0_0_6px_rgba(253,230,138,0.8)]"
-                  : "text-zinc-700 hover:text-zinc-500"
-              )}
+              className="group px-0.5 py-3"
             >
-              ✦
+              <span
+                className={cn(
+                  "block h-[3px] w-9 rounded-full transition-all duration-300",
+                  log.energy !== null && n <= log.energy
+                    ? "bg-amber-100 shadow-[0_0_10px_rgba(254,243,199,0.8)]"
+                    : "bg-white/10 group-hover:bg-white/25"
+                )}
+              />
             </button>
           ))}
         </Row>
@@ -385,8 +367,16 @@ function Forecast({
   return (
     <div className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs">
       {items.map((i) => (
-        <span key={i.text} style={{ color: i.color }}>
-          ✦ {i.text}
+        <span
+          key={i.text}
+          className="flex items-center gap-2"
+          style={{ color: i.color }}
+        >
+          <span
+            className="size-1 rounded-full"
+            style={{ background: i.color, boxShadow: `0 0 8px ${i.color}` }}
+          />
+          {i.text}
         </span>
       ))}
     </div>
@@ -431,8 +421,8 @@ function InsightsView({
         {stats.regularity === "unknown"
           ? "Track two full cycles to learn how regular you are."
           : stats.regularity === "regular"
-            ? `✦ Your cycles are regular: they vary by ${stats.longest! - stats.shortest!} days or less across ${stats.cyclesTracked} cycles.`
-            : `✦ Your cycles vary by ${stats.longest! - stats.shortest!} days, which counts as irregular. Predictions will be rougher; worth mentioning to a doctor if it's new for you.`}
+            ? `Your cycles are regular: they vary by ${stats.longest! - stats.shortest!} days or less across ${stats.cyclesTracked} cycles.`
+            : `Your cycles vary by ${stats.longest! - stats.shortest!} days, which counts as irregular. Predictions will be rougher; worth mentioning to a doctor if it's new for you.`}
       </p>
 
       <div>
@@ -488,8 +478,8 @@ function InsightsView({
                     transition={{ type: "spring", stiffness: 120, damping: 16 }}
                   />
                 </div>
-                <span className="text-xl">
-                  {m.topMood ? MOOD_EMOJI[m.topMood] : "·"}
+                <span className="font-display text-lg text-zinc-200 italic">
+                  {m.topMood ?? "—"}
                 </span>
                 <span className="text-[10px] tracking-widest text-zinc-500 uppercase">
                   {PHASE_INFO[m.phase].label}
@@ -524,9 +514,7 @@ function Stat({
 }) {
   return (
     <div>
-      <p className="text-3xl font-semibold tracking-tight text-zinc-100 tabular-nums">
-        {value}
-      </p>
+      <p className="font-display text-5xl text-zinc-50 tabular-nums">{value}</p>
       <p className="text-xs text-zinc-500">{unit}</p>
       <p className="mt-1 text-[10px] tracking-widest text-zinc-600 uppercase">
         {label}
@@ -669,20 +657,26 @@ function Moon({ lit, glow }: { lit: number; glow: string }) {
             <stop offset="70%" stopColor="#e9d5ff" />
             <stop offset="100%" stopColor="#c4b5fd" />
           </radialGradient>
+          <radialGradient id="moon-mare" cx="62%" cy="60%" r="45%">
+            <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#a78bfa" stopOpacity="0" />
+          </radialGradient>
+          <filter id="moon-soft">
+            <feGaussianBlur stdDeviation="2.2" />
+          </filter>
           <clipPath id="moon-clip">
             <circle cx="50" cy="50" r="48" />
           </clipPath>
         </defs>
         <circle cx="50" cy="50" r="48" fill="url(#moon-surface)" />
-        <circle cx="38" cy="40" r="7" fill="#000" opacity="0.06" />
-        <circle cx="62" cy="62" r="10" fill="#000" opacity="0.05" />
-        <circle cx="64" cy="34" r="4" fill="#000" opacity="0.06" />
+        <circle cx="50" cy="50" r="48" fill="url(#moon-mare)" />
         <g clipPath="url(#moon-clip)">
           <motion.circle
             cy="50"
             r="50"
             fill="#05030a"
-            opacity="0.92"
+            opacity="0.94"
+            filter="url(#moon-soft)"
             initial={{ cx: 50 }}
             animate={{ cx: 50 - shift }}
             transition={{ duration: 1.6, ease: [0.23, 1, 0.32, 1] }}
@@ -777,21 +771,20 @@ function StarStrip({
                 )}
                 <span
                   className={cn(
-                    "relative leading-none transition-all",
+                    "relative rounded-full transition-all",
                     kind === "period" &&
-                      "text-xl text-rose-400 drop-shadow-[0_0_8px_rgba(251,113,133,0.9)]",
+                      "size-2.5 bg-rose-400 shadow-[0_0_12px_rgba(251,113,133,0.9)]",
                     kind === "predicted" &&
-                      "text-xl text-transparent [-webkit-text-stroke:1px_rgba(251,113,133,0.8)]",
+                      "size-2.5 border border-rose-400/70",
                     kind === "ovulation" &&
-                      "text-xl text-amber-200 drop-shadow-[0_0_10px_rgba(253,230,138,1)]",
-                    kind === "fertile" && "text-base text-amber-200/70",
-                    kind === "plain" && "text-sm text-zinc-500",
+                      "size-3 bg-amber-100 shadow-[0_0_16px_rgba(254,243,199,1)]",
+                    kind === "fertile" && "size-2 bg-amber-200/60",
+                    kind === "plain" && "size-1 bg-zinc-500",
                     d < today && !isSel && "opacity-40",
-                    isToday && "scale-125 opacity-100 brightness-150"
+                    isToday &&
+                      "ring-1 ring-white/70 ring-offset-4 ring-offset-black"
                   )}
-                >
-                  ✦
-                </span>
+                />
               </span>
               <span
                 className={cn(
@@ -814,24 +807,21 @@ function StarStrip({
         })}
       </div>
       <div className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 text-[10px] text-zinc-500">
-        <span>
-          <span className="text-rose-400">✦</span> period
-        </span>
-        <span>
-          <span className="text-transparent [-webkit-text-stroke:1px_rgba(251,113,133,0.8)]">
-            ✦
-          </span>{" "}
-          predicted
-        </span>
-        <span>
-          <span className="text-amber-200/70">✦</span> fertile
-        </span>
-        <span>
-          <span className="text-amber-200">✦</span> ovulation
-        </span>
-        <span>
-          <span className="text-violet-300">•</span> logged
-        </span>
+        {[
+          ["size-2 bg-rose-400", "period"],
+          ["size-2 border border-rose-400/70", "predicted"],
+          ["size-1.5 bg-amber-200/60", "fertile"],
+          [
+            "size-2 bg-amber-100 shadow-[0_0_8px_rgba(254,243,199,1)]",
+            "ovulation",
+          ],
+          ["size-1 bg-violet-300", "logged"],
+        ].map(([dot, label]) => (
+          <span key={label} className="flex items-center gap-1.5">
+            <span className={cn("rounded-full", dot)} />
+            {label}
+          </span>
+        ))}
       </div>
     </div>
   )

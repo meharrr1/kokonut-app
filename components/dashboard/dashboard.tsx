@@ -114,7 +114,7 @@ function DashboardInner() {
             {formatLong(today)}
           </motion.p>
           <h1
-            className="mt-1 text-5xl leading-[0.95] font-semibold tracking-tight sm:text-6xl"
+            className="mt-1 font-display text-6xl leading-[0.95] sm:text-7xl"
             aria-label={greeting()}
           >
             {greeting()

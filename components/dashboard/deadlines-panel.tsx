@@ -61,7 +61,7 @@ export function DeadlinesPanel({
               glow={h.glow}
               pulse={h.pulse}
               label={focus.title}
-              titleClassName="text-7xl sm:text-8xl tabular-nums"
+              titleClassName="text-8xl sm:text-9xl tabular-nums"
               title={<span style={{ color: h.color }}>{c.big}</span>}
               sub={`${c.unit ? `${c.unit} · ` : ""}${formatShort(focus.due)} · ${focus.kind}`}
             />

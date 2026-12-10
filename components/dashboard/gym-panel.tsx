@@ -73,7 +73,7 @@ export function GymPanel({
             </p>
             <p
               className={cn(
-                "mt-2 text-4xl font-semibold tracking-tight sm:text-5xl",
+                "mt-2 font-display text-5xl leading-[1.05] sm:text-6xl",
                 day.rest ? "text-zinc-300" : "text-lime-200"
               )}
             >
@@ -81,7 +81,7 @@ export function GymPanel({
             </p>
             <p className="mt-3 text-sm text-zinc-500">
               {day.rest
-                ? "Rest is where the growing happens. 🌙"
+                ? "Rest is where the growing happens."
                 : CHEERS[picked % CHEERS.length]}
             </p>
           </motion.div>
@@ -97,7 +97,7 @@ export function GymPanel({
               className="flex items-center gap-3 text-sm"
             >
               <span className="rounded-full bg-lime-300 px-4 py-2 font-medium text-black shadow-[0_0_30px_rgba(190,242,100,0.45)]">
-                Workout done 💪
+                Workout logged
               </span>
               <button
                 type="button"
