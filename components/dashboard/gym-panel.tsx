@@ -1,86 +1,221 @@
 "use client"
 
-import { BedDouble, Dumbbell } from "lucide-react"
+import { Dumbbell, Pencil } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
+import { useState } from "react"
 
-import { Card, SectionTitle } from "@/components/dashboard/ui"
+import { Chip, TextInput } from "@/components/dashboard/ui"
+import HoldButton from "@/components/kokonutui/hold-button"
+import { Button } from "@/components/ui/button"
 import { PHASE_INFO, type Phase } from "@/lib/cycle"
-import { WEEKDAYS, weekdayIndex } from "@/lib/dates"
+import { WEEKDAYS, addDays, weekdayIndex } from "@/lib/dates"
 import type { GymDay } from "@/lib/types"
+import type { AppActions } from "@/lib/use-app-data"
 import { cn } from "@/lib/utils"
+
+const CHEERS = [
+  "Show up, that's the win.",
+  "Strong looks good on you.",
+  "One rep at a time.",
+  "Future you says thanks.",
+  "Slow and steady builds it.",
+]
 
 export function GymPanel({
   gym,
+  workouts,
   today,
   phase,
+  actions,
 }: {
   gym: GymDay[]
+  workouts: string[]
   today: string
   phase: Phase | null
+  actions: Pick<AppActions, "toggleWorkout" | "updateGymDay">
 }) {
   const todayIdx = weekdayIndex(today)
-  const todays = gym[todayIdx]
-  const tomorrow = gym[(todayIdx + 1) % 7]
+  const [picked, setPicked] = useState(todayIdx)
+  const [editing, setEditing] = useState(false)
+  const day = gym[picked]
+  const isToday = picked === todayIdx
+  const doneToday = workouts.includes(today)
+  const weekStart = addDays(today, -todayIdx)
+  const weekDates = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
+  const thisWeek = weekDates.filter((d) => workouts.includes(d)).length
+  const planned = gym.filter((g) => !g.rest).length
 
   return (
-    <div className="flex flex-col gap-5">
-      <Card className="relative overflow-hidden border-lime-400/20 bg-gradient-to-br from-lime-400/15 via-lime-400/[0.04] to-transparent">
-        <p className="text-xs tracking-wider text-lime-300/80 uppercase">
-          Today · {WEEKDAYS[todayIdx]}
-        </p>
-        <p className="mt-1 text-2xl font-semibold text-zinc-50">
-          {todays.focus}
-        </p>
-        <p className="mt-1 text-sm text-zinc-400">Tomorrow: {tomorrow.focus}</p>
-        {todays.rest ? (
-          <BedDouble
-            className="absolute -right-2 -bottom-3 size-20 text-lime-300/10"
-            aria-hidden="true"
-          />
-        ) : (
-          <Dumbbell
-            className="absolute -right-2 -bottom-3 size-20 -rotate-12 text-lime-300/10"
-            aria-hidden="true"
-          />
-        )}
-      </Card>
+    <div className="flex flex-col gap-6">
+      <div className="relative grid min-h-56 place-items-center overflow-hidden rounded-3xl py-8 text-center">
+        <motion.div
+          aria-hidden="true"
+          className="absolute size-64 rounded-full"
+          style={{
+            background: day.rest
+              ? "radial-gradient(circle, rgba(148,163,184,0.25), transparent 65%)"
+              : "radial-gradient(circle, rgba(163,230,53,0.28), transparent 65%)",
+          }}
+          animate={{ scale: [0.85, 1.1, 0.85], opacity: [0.6, 1, 0.6] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={picked}
+            className="relative"
+            initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+            transition={{ duration: 0.35 }}
+          >
+            <p className="text-[11px] tracking-[0.3em] text-zinc-500 uppercase">
+              {isToday ? "Today" : WEEKDAYS[picked]}
+            </p>
+            <p
+              className={cn(
+                "mt-2 text-4xl font-semibold tracking-tight sm:text-5xl",
+                day.rest ? "text-zinc-300" : "text-lime-200"
+              )}
+            >
+              {day.focus}
+            </p>
+            <p className="mt-3 text-sm text-zinc-500">
+              {day.rest
+                ? "Rest is where the growing happens. 🌙"
+                : CHEERS[picked % CHEERS.length]}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
 
-      {phase && !todays.rest && (
-        <p className="-mt-2 text-sm text-zinc-400">
-          <span className="font-medium text-rose-300">
-            {PHASE_INFO[phase].label} phase:
-          </span>{" "}
-          {PHASE_INFO[phase].gym}
-        </p>
+      {isToday && !day.rest && (
+        <div className="flex flex-col items-center gap-3">
+          {doneToday ? (
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="flex items-center gap-3 text-sm"
+            >
+              <span className="rounded-full bg-lime-300 px-4 py-2 font-medium text-black shadow-[0_0_30px_rgba(190,242,100,0.45)]">
+                Workout done 💪
+              </span>
+              <button
+                type="button"
+                className="text-xs text-zinc-500 underline-offset-2 hover:underline"
+                onClick={() => actions.toggleWorkout(today)}
+              >
+                undo
+              </button>
+            </motion.div>
+          ) : (
+            <HoldButton
+              variant="green"
+              icon={Dumbbell}
+              holdingLabel="Keep going…"
+              completeLabel="Nice work!"
+              resetAfter={0}
+              onHoldComplete={() => actions.toggleWorkout(today)}
+            >
+              Hold to log workout
+            </HoldButton>
+          )}
+          {phase && (
+            <p className="max-w-sm text-center text-xs text-zinc-500">
+              <span className="text-rose-300">{PHASE_INFO[phase].label}:</span>{" "}
+              {PHASE_INFO[phase].gym}
+            </p>
+          )}
+        </div>
       )}
 
       <div>
-        <SectionTitle>This week</SectionTitle>
-        <ul className="flex flex-col gap-1">
-          {gym.map((g, i) => (
-            <li
-              key={i}
-              className={cn(
-                "flex items-center justify-between rounded-xl px-3 py-2 text-sm",
-                i === todayIdx
-                  ? "bg-lime-400/10 text-lime-200 ring-1 ring-lime-400/30"
-                  : "text-zinc-300"
-              )}
-            >
-              <span
-                className={cn(
-                  "w-24",
-                  i === todayIdx ? "font-medium" : "text-zinc-500"
-                )}
+        <div className="mb-3 flex items-center justify-between">
+          <p className="text-[11px] tracking-widest text-zinc-600 uppercase">
+            This week · {thisWeek}/{planned} sessions
+          </p>
+          <Button
+            size="xs"
+            variant="ghost"
+            className="text-zinc-500"
+            onClick={() => setEditing((e) => !e)}
+          >
+            <Pencil /> {editing ? "Done" : "Edit split"}
+          </Button>
+        </div>
+        <div className="flex justify-between gap-1">
+          {gym.map((g, i) => {
+            const done = workouts.includes(weekDates[i])
+            return (
+              <motion.button
+                key={i}
+                type="button"
+                onClick={() => setPicked(i)}
+                whileTap={{ scale: 0.9 }}
+                aria-label={`${WEEKDAYS[i]}: ${g.focus}${done ? ", done" : ""}`}
+                aria-pressed={picked === i}
+                className="flex flex-1 flex-col items-center gap-1.5"
               >
-                {WEEKDAYS[i]}
-              </span>
-              <span className={cn("flex-1", g.rest && "text-zinc-500 italic")}>
-                {g.focus}
-              </span>
-            </li>
-          ))}
-        </ul>
+                <span
+                  className={cn(
+                    "grid size-10 place-items-center rounded-full text-xs font-medium transition-all",
+                    done
+                      ? "bg-lime-300 text-black shadow-[0_0_16px_rgba(190,242,100,0.5)]"
+                      : g.rest
+                        ? "border border-dashed border-zinc-700 text-zinc-600"
+                        : "border border-white/15 text-zinc-300",
+                    i === todayIdx &&
+                      !done &&
+                      "border-lime-300/70 text-lime-200",
+                    picked === i &&
+                      "ring-2 ring-white/70 ring-offset-2 ring-offset-black"
+                  )}
+                >
+                  {WEEKDAYS[i][0]}
+                </span>
+              </motion.button>
+            )
+          })}
+        </div>
       </div>
+
+      <AnimatePresence>
+        {editing && (
+          <motion.ul
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="flex flex-col gap-2 overflow-hidden"
+          >
+            {gym.map((g, i) => (
+              <li key={i} className="flex items-center gap-2">
+                <span className="w-10 text-xs text-zinc-500">
+                  {WEEKDAYS[i].slice(0, 3)}
+                </span>
+                <TextInput
+                  className="flex-1"
+                  aria-label={`${WEEKDAYS[i]} focus`}
+                  value={g.focus}
+                  disabled={g.rest}
+                  onChange={(e) =>
+                    actions.updateGymDay(i, { focus: e.target.value })
+                  }
+                />
+                <Chip
+                  active={g.rest}
+                  onClick={() =>
+                    actions.updateGymDay(i, {
+                      rest: !g.rest,
+                      focus: g.rest ? "" : "Rest day",
+                    })
+                  }
+                >
+                  Rest
+                </Chip>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   )
 }

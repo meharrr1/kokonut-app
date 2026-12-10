@@ -1,25 +1,13 @@
 "use client"
 
-import {
-  CalendarClock,
-  CheckSquare,
-  Droplet,
-  Dumbbell,
-  type LucideIcon,
-} from "lucide-react"
+import { Bomb, CircleDot, Dumbbell, Orbit as OrbitIcon } from "lucide-react"
 import { MotionConfig, motion } from "motion/react"
 import { useState, useSyncExternalStore } from "react"
 
 import { CyclePanel } from "@/components/dashboard/cycle-panel"
-import {
-  DeadlinesPanel,
-  urgencyColor,
-} from "@/components/dashboard/deadlines-panel"
-import { RollingText, fadeUp, stagger } from "@/components/dashboard/motion"
+import { DeadlinesPanel } from "@/components/dashboard/deadlines-panel"
 import { GymPanel } from "@/components/dashboard/gym-panel"
 import { TasksPanel } from "@/components/dashboard/tasks-panel"
-import { Card } from "@/components/dashboard/ui"
-import AppleActivityCard from "@/components/kokonutui/apple-activity-card"
 import SmoothTab from "@/components/kokonutui/smooth-tab"
 import { PHASE_INFO, cycleStatus } from "@/lib/cycle"
 import {
@@ -30,18 +18,17 @@ import {
   weekdayIndex,
 } from "@/lib/dates"
 import { isTaskDone, useAppData } from "@/lib/use-app-data"
-import { cn } from "@/lib/utils"
 
 const noop = () => () => {}
 
-/** The dashboard depends on the device's date and storage: render it on the client. */
+/** Depends on the device's date and storage, so it renders on the client only. */
 export function Dashboard() {
   const mounted = useSyncExternalStore(
     noop,
     () => true,
     () => false
   )
-  if (!mounted) return <div className="min-h-svh bg-zinc-950" />
+  if (!mounted) return <div className="min-h-svh bg-black" />
   return (
     <MotionConfig reducedMotion="user">
       <DashboardInner />
@@ -51,6 +38,7 @@ export function Dashboard() {
 
 function greeting() {
   const h = new Date().getHours()
+  if (h < 5) return "Up late?"
   if (h < 12) return "Good morning"
   if (h < 18) return "Good afternoon"
   return "Good evening"
@@ -64,79 +52,24 @@ function DashboardInner() {
 
   const cycle = cycleStatus(data.cycle, today)
   const gymToday = data.gym[weekdayIndex(today)]
-  const work = data.tasks.filter((t) => t.kind === "work")
-  const chores = data.tasks.filter((t) => t.kind === "chore")
-  const doneCount = (list: typeof work) =>
-    list.filter((t) => isTaskDone(t, today)).length
-  const nextDeadline = data.deadlines
+  const left = data.tasks.filter((t) => !isTaskDone(t, today)).length
+  const next = data.deadlines
     .filter((d) => !d.done)
     .sort((a, b) => a.due.localeCompare(b.due))[0]
-  const tasksLeft =
-    work.length + chores.length - doneCount(work) - doneCount(chores)
-
-  const tiles: {
-    id: string
-    icon: LucideIcon
-    label: string
-    value: string
-    sub: string
-    accent: string
-    valueClass?: string
-  }[] = [
-    {
-      id: "gym",
-      icon: Dumbbell,
-      label: "Gym today",
-      value: gymToday.focus,
-      sub: gymToday.rest ? "Recover well" : "Let's go 💪",
-      accent: "text-lime-300",
-    },
-    {
-      id: "cycle",
-      icon: Droplet,
-      label: "Cycle",
-      value: cycle ? `Day ${cycle.day}` : "Not set",
-      sub: cycle
-        ? `${PHASE_INFO[cycle.phase].label} · period ${relativeDays(cycle.daysUntilNext).toLowerCase()}`
-        : "Log your period",
-      accent: "text-rose-300",
-    },
-    {
-      id: "deadlines",
-      icon: CalendarClock,
-      label: "Next deadline",
-      value: nextDeadline ? nextDeadline.title : "All clear",
-      sub: nextDeadline
-        ? relativeDays(diffDays(today, nextDeadline.due))
-        : "Nothing due",
-      accent: "text-amber-300",
-      valueClass: nextDeadline
-        ? urgencyColor(diffDays(today, nextDeadline.due))
-        : undefined,
-    },
-    {
-      id: "tasks",
-      icon: CheckSquare,
-      label: "Tasks left",
-      value: String(tasksLeft),
-      sub: `${doneCount(work) + doneCount(chores)} done today`,
-      accent: "text-sky-300",
-    },
-  ]
 
   const tabs = [
     {
       id: "tasks",
-      title: "Tasks",
-      icon: CheckSquare,
+      title: "Pop",
+      icon: CircleDot,
       content: (
         <TasksPanel tasks={data.tasks} today={today} actions={actions} />
       ),
     },
     {
       id: "deadlines",
-      title: "Due",
-      icon: CalendarClock,
+      title: "Fuses",
+      icon: Bomb,
       content: (
         <DeadlinesPanel
           deadlines={data.deadlines}
@@ -148,7 +81,7 @@ function DashboardInner() {
     {
       id: "cycle",
       title: "Cycle",
-      icon: Droplet,
+      icon: OrbitIcon,
       content: (
         <CyclePanel cycle={data.cycle} today={today} actions={actions} />
       ),
@@ -158,112 +91,178 @@ function DashboardInner() {
       title: "Gym",
       icon: Dumbbell,
       content: (
-        <GymPanel gym={data.gym} today={today} phase={cycle?.phase ?? null} />
+        <GymPanel
+          gym={data.gym}
+          workouts={data.workouts}
+          today={today}
+          phase={cycle?.phase ?? null}
+          actions={actions}
+        />
       ),
     },
   ]
 
   return (
-    <main className="min-h-svh bg-zinc-950 text-zinc-100">
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_at_top,rgba(163,230,53,0.08),transparent_60%)]" />
-      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:py-10">
-        <motion.div
-          className="flex flex-col gap-4"
-          variants={stagger}
-          initial="hidden"
-          animate="show"
-        >
-          <motion.header variants={fadeUp}>
-            <p className="text-sm text-zinc-500">{formatLong(today)}</p>
-            <h1 className="text-2xl font-semibold tracking-tight">
-              {greeting()} ✨
-            </h1>
-          </motion.header>
-
-          <div className="grid grid-cols-2 gap-3">
-            {tiles.map((t) => (
-              <motion.button
-                key={t.id}
-                type="button"
-                variants={fadeUp}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => setTab(t.id)}
-                aria-label={`${t.label}: ${t.value}. Open ${t.id} tab`}
-                className="rounded-2xl text-left outline-none focus-visible:ring-2 focus-visible:ring-zinc-400"
-              >
-                <Card className="h-full transition-colors hover:border-white/[0.12] hover:bg-zinc-900">
-                  <div className="flex items-center gap-1.5 text-xs text-zinc-500">
-                    <t.icon className={cn("size-3.5", t.accent)} />
-                    {t.label}
-                  </div>
-                  <p
-                    className={cn(
-                      "mt-2 line-clamp-2 text-base leading-snug font-semibold",
-                      t.valueClass ?? "text-zinc-50"
-                    )}
-                  >
-                    <RollingText value={t.value} />
-                  </p>
-                  <p className="mt-0.5 text-xs text-zinc-500">{t.sub}</p>
-                </Card>
-              </motion.button>
-            ))}
-          </div>
-
-          <motion.div variants={fadeUp}>
-            <Card className="p-0">
-              <AppleActivityCard
-                title="Today's progress"
-                titleAs="h2"
-                activities={[
-                  {
-                    label: "WORK",
-                    color: "#38BDF8",
-                    colorEnd: "#7DD3FC",
-                    size: 150,
-                    current: doneCount(work),
-                    target: Math.max(work.length, 1),
-                    unit: "TASKS",
-                  },
-                  {
-                    label: "CHORES",
-                    color: "#A78BFA",
-                    colorEnd: "#C4B5FD",
-                    size: 116,
-                    current: doneCount(chores),
-                    target: Math.max(chores.length, 1),
-                    unit: "DONE",
-                  },
-                  {
-                    label: "CYCLE",
-                    color: "#FB7185",
-                    colorEnd: "#FDA4AF",
-                    size: 82,
-                    current: cycle ? Math.min(cycle.day, cycle.cycleLength) : 0,
-                    target: cycle?.cycleLength ?? 28,
-                    unit: "DAYS",
-                  },
-                ]}
-              />
-            </Card>
-          </motion.div>
-        </motion.div>
+    <main className="relative min-h-svh overflow-hidden bg-black text-zinc-100">
+      <Aurora />
+      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:py-14">
+        <header className="lg:sticky lg:top-14">
+          <motion.p
+            className="text-sm text-zinc-500"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+          >
+            {formatLong(today)}
+          </motion.p>
+          <h1
+            className="mt-1 text-5xl leading-[0.95] font-semibold tracking-tight sm:text-6xl"
+            aria-label={greeting()}
+          >
+            {greeting()
+              .split("")
+              .map((c, i) => (
+                <motion.span
+                  key={i}
+                  aria-hidden="true"
+                  className="inline-block"
+                  initial={{ opacity: 0, y: 40, rotate: 12 }}
+                  animate={{ opacity: 1, y: 0, rotate: 0 }}
+                  whileHover={{ y: -8, color: "#bef264" }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 300,
+                    damping: 18,
+                    delay: i * 0.035,
+                  }}
+                >
+                  {c === " " ? " " : c}
+                </motion.span>
+              ))}
+          </h1>
+          <motion.p
+            className="mt-6 max-w-md text-lg leading-relaxed text-zinc-400"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.5 }}
+          >
+            It&apos;s{" "}
+            <Hl onGo={setTab} to="gym" color="#bef264">
+              {gymToday.rest ? "a rest day" : `${gymToday.focus} day`}
+            </Hl>
+            {cycle && (
+              <>
+                , you&apos;re on{" "}
+                <Hl onGo={setTab} to="cycle" color="#fb7185">
+                  cycle day {cycle.day}
+                </Hl>{" "}
+                ({PHASE_INFO[cycle.phase].label.toLowerCase()})
+              </>
+            )}
+            , with{" "}
+            <Hl onGo={setTab} to="tasks" color="#22d3ee">
+              {left === 0
+                ? "nothing"
+                : `${left} ${left === 1 ? "bubble" : "bubbles"}`}
+            </Hl>{" "}
+            left to pop
+            {next ? (
+              <>
+                {" "}
+                and{" "}
+                <Hl onGo={setTab} to="deadlines" color="#fb923c">
+                  {next.title}
+                </Hl>{" "}
+                {diffDays(today, next.due) < 0
+                  ? "already blew up 💥"
+                  : `blows ${relativeDays(diffDays(today, next.due)).toLowerCase()}`}
+              </>
+            ) : null}
+            .
+          </motion.p>
+        </header>
 
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
+          transition={{ duration: 0.6, delay: 0.3, ease: [0.23, 1, 0.32, 1] }}
         >
           <SmoothTab
             items={tabs}
             value={tab}
             onChange={setTab}
             label="Sections"
-            className="max-w-none [&>div:last-child]:border-white/[0.06] [&>div:last-child]:bg-zinc-900/60"
+            activeColor="bg-white"
+            activeTextColor="text-black"
+            className="max-w-none [&>div:first-child>div]:bg-white/[0.06] [&>div:last-child]:border-white/[0.08] [&>div:last-child]:bg-zinc-950/70 [&>div:last-child]:backdrop-blur-xl"
           />
         </motion.div>
       </div>
     </main>
+  )
+}
+
+/** A highlighted word in the summary sentence that jumps to its tab. */
+function Hl({
+  to,
+  color,
+  onGo,
+  children,
+}: {
+  to: string
+  color: string
+  onGo: (tab: string) => void
+  children: React.ReactNode
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onGo(to)}
+      className="rounded-md px-1 font-medium underline decoration-2 underline-offset-4 transition-colors hover:bg-white/5"
+      style={{ color, textDecorationColor: `${color}66` }}
+    >
+      {children}
+    </button>
+  )
+}
+
+/** Slow drifting color blobs behind everything. */
+function Aurora() {
+  const blobs = [
+    {
+      c: "rgba(34,211,238,0.16)",
+      x: ["-10%", "15%", "-10%"],
+      y: ["-10%", "10%", "-10%"],
+      s: "w-[38rem] h-[38rem] -left-40 -top-40",
+      d: 22,
+    },
+    {
+      c: "rgba(251,113,133,0.14)",
+      x: ["10%", "-15%", "10%"],
+      y: ["0%", "15%", "0%"],
+      s: "w-[34rem] h-[34rem] -right-40 top-20",
+      d: 26,
+    },
+    {
+      c: "rgba(190,242,100,0.10)",
+      x: ["0%", "20%", "0%"],
+      y: ["10%", "-10%", "10%"],
+      s: "w-[30rem] h-[30rem] left-1/3 -bottom-40",
+      d: 30,
+    },
+  ]
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0">
+      {blobs.map((b, i) => (
+        <motion.div
+          key={i}
+          className={`absolute rounded-full blur-3xl ${b.s}`}
+          style={{
+            background: `radial-gradient(circle, ${b.c}, transparent 65%)`,
+          }}
+          animate={{ x: b.x, y: b.y }}
+          transition={{ duration: b.d, repeat: Infinity, ease: "easeInOut" }}
+        />
+      ))}
+    </div>
   )
 }

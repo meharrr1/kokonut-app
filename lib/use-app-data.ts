@@ -1,9 +1,9 @@
 "use client"
 
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 
 import { diffDays } from "@/lib/dates"
-import { sampleData } from "@/lib/sample-data"
+import { emptyData } from "@/lib/sample-data"
 import type { AppData, Deadline, DayLog, Task } from "@/lib/types"
 
 export function isTaskDone(task: Task, today: string): boolean {
@@ -22,9 +22,53 @@ export const EMPTY_LOG: DayLog = {
   symptoms: [],
 }
 
-// TODO (after checkpoint 2): persist to localStorage.
+const STORAGE_KEY = "daily-app"
+
+/** Data lives in this browser's localStorage: private, no account. */
+function load(): AppData {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY)
+    if (raw) {
+      const saved = JSON.parse(raw) as Partial<AppData>
+      const base = emptyData()
+      return {
+        ...base,
+        ...saved,
+        version: 2,
+        tasks: Array.isArray(saved.tasks) ? saved.tasks : [],
+        deadlines: Array.isArray(saved.deadlines) ? saved.deadlines : [],
+        workouts: Array.isArray(saved.workouts) ? saved.workouts : [],
+        cycle: { ...base.cycle, ...saved.cycle },
+        // The app needs exactly one entry per weekday.
+        gym:
+          Array.isArray(saved.gym) && saved.gym.length === 7
+            ? saved.gym
+            : base.gym,
+      }
+    }
+  } catch {
+    // Unreadable data: start fresh rather than crash.
+  }
+  return emptyData()
+}
+
 export function useAppData(today: string) {
-  const [data, setData] = useState<AppData>(() => sampleData(today))
+  const [data, setData] = useState<AppData>(load)
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+  }, [data])
+
+  const toggleWorkout = useCallback(
+    (date: string) =>
+      setData((d) => ({
+        ...d,
+        workouts: d.workouts.includes(date)
+          ? d.workouts.filter((w) => w !== date)
+          : [...d.workouts, date],
+      })),
+    []
+  )
 
   const toggleTask = useCallback(
     (id: string) =>
@@ -108,8 +152,19 @@ export function useAppData(today: string) {
     []
   )
 
+  const updateGymDay = useCallback(
+    (index: number, patch: Partial<AppData["gym"][number]>) =>
+      setData((d) => ({
+        ...d,
+        gym: d.gym.map((g, i) => (i === index ? { ...g, ...patch } : g)),
+      })),
+    []
+  )
+
   return {
     data,
+    toggleWorkout,
+    updateGymDay,
     toggleTask,
     addTask,
     removeTask,

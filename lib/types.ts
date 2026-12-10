@@ -41,10 +41,12 @@ export interface GymDay {
 }
 
 export interface AppData {
-  version: 1
+  version: 2
   tasks: Task[]
   deadlines: Deadline[]
   cycle: CycleSettings
   /** Index 0 = Monday. */
   gym: GymDay[]
+  /** Dates a workout was marked done. */
+  workouts: string[]
 }
