@@ -46,3 +46,40 @@ input and make it useful for life.
   is confirmed.
 - A daily news card: one catchy headline related to the owner's degree, so
   they keep learning (degree still to confirm).
+
+## 2026-12-17
+
+### What was said
+
+- Book the Airbnb and the cab to go to Guwahati on the 23rd. (Yesterday's open
+  decision, 23rd or 24th, is now settled: the 23rd.)
+- Drop clearer hints to my parents about it.
+- Lock in for the case comp:
+  - build the whole problem statement
+  - review the solutions and work on them with Harnita
+  - fix the interviews
+  - discuss the impact slide with Maitri
+- Internship work: look for an internship.
+- Start packing.
+- Fix some plans with friends and family.
+- Gym earlier today, dinner after the gym.
+- Study.
+
+### What the tracker needs to hold
+
+| Kind | Example | Fields it needs |
+| --- | --- | --- |
+| Decision resolved | Guwahati on the 23rd | close yesterday's open decision, spawn its follow-ups (Airbnb, cab, packing) |
+| Project with parts | Case comp | sub-tasks, a person per part (Harnita, Maitri), the project's deadline |
+| Soft, social task | Clearer hints to parents | no "done" button; a nudge until it feels handled |
+| Ongoing search | Finding an internship | a running thread across days, not a one-day task |
+| Trip prep | Packing | tied to the trip date, counts down |
+| Routine shifted | Gym earlier today | the usual slot moved for one day |
+
+### Patterns across dumps
+
+- Plans grow from one day to the next: an open decision (16th) becomes bookings
+  and packing (17th). The tracker should link them.
+- Named people keep coming back (Atharv, Dhruv, Harnita, Maitri, parents).
+  People are worth storing.
+- "Study" shows up every day with no detail: it's a standing habit, not a task.
