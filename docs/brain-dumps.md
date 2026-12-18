@@ -83,3 +83,30 @@ input and make it useful for life.
 - Named people keep coming back (Atharv, Dhruv, Harnita, Maitri, parents).
   People are worth storing.
 - "Study" shows up every day with no detail: it's a standing habit, not a task.
+
+## 2026-12-18
+
+### What was said
+
+- Done: took the interview for the case comp at 12.
+- Done: watched the next two episodes of Maxton Hall.
+- Log my financial accounts.
+- Case comp: finish the last two slides today, leave only extras and
+  improvements for tomorrow (so the submission looks like the 19th).
+- Start packing to go home.
+- Study: read something important, because end terms come right after the
+  trip.
+- No gym, rest day. Hang out if there's time.
+- Skipped lunch, so have a proper dinner.
+
+### What the tracker needs to hold
+
+| Kind | Example | Fields it needs |
+| --- | --- | --- |
+| Already done | Interview at 12, Maxton Hall | a "done today" log, with the time when given; feels good to see |
+| Follow-through | Maxton Hall (wanted on the 16th, done on the 18th) | a "when free" item stays until done, then closes itself |
+| Split work across days | Case comp: slides today, polish tomorrow | today's part versus tomorrow's part of one project |
+| Money admin | Log financial accounts | likely recurring; a finance check-in |
+| Upcoming exams | End terms after the trip | a deadline that turns "study" into a countdown |
+| Body check | Skipped lunch | meals as a gentle signal, not a task list |
+| Routine changed | Rest day on a Friday (the split says Glutes & Abs) | the gym split must be easy to swap for a day |
