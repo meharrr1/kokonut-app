@@ -110,3 +110,11 @@ input and make it useful for life.
 | Upcoming exams | End terms after the trip | a deadline that turns "study" into a countdown |
 | Body check | Skipped lunch | meals as a gentle signal, not a task list |
 | Routine changed | Rest day on a Friday (the split says Glutes & Abs) | the gym split must be easy to swap for a day |
+
+### Correction (gym)
+
+Today really is the rest day. The owner trained through Thursday's planned rest:
+Back & Biceps on Tue 15, Shoulders & Triceps on Wed 16, Glutes & Abs on Thu 17.
+So the rest moved to Fri 18. The split is a rotation that follows the last
+workout done, not a fixed weekday. The gym tab currently picks the workout by
+weekday, so it shows Glutes & Abs today, which is wrong.
