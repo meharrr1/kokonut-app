@@ -17,6 +17,7 @@ import {
   todayISO,
   weekdayIndex,
 } from "@/lib/dates"
+import { weekPlan } from "@/lib/gym"
 import { PALETTES, PaletteContext, type PaletteId } from "@/lib/palette"
 import { isTaskDone, useAppData } from "@/lib/use-app-data"
 
@@ -60,7 +61,7 @@ function DashboardInner() {
   }, [paletteId])
 
   const cycle = cycleStatus(data.cycle, today)
-  const gymToday = data.gym[weekdayIndex(today)]
+  const gymToday = data.gym[weekPlan(data.gymLog, today)[weekdayIndex(today)]]
   const left = data.tasks.filter((t) => !isTaskDone(t, today)).length
   const next = data.deadlines
     .filter((d) => !d.done)
@@ -102,7 +103,7 @@ function DashboardInner() {
       content: (
         <GymPanel
           gym={data.gym}
-          workouts={data.workouts}
+          gymLog={data.gymLog}
           today={today}
           phase={cycle?.phase ?? null}
           actions={actions}
@@ -167,7 +168,11 @@ function DashboardInner() {
               {cycle && (
                 <>
                   , you&apos;re on{" "}
-                  <Hl onGo={setTab} to="cycle" color={palette.phase.menstrual[1]}>
+                  <Hl
+                    onGo={setTab}
+                    to="cycle"
+                    color={palette.phase.menstrual[1]}
+                  >
                     cycle day {cycle.day}
                   </Hl>{" "}
                   ({PHASE_INFO[cycle.phase].label.toLowerCase()})
@@ -184,7 +189,11 @@ function DashboardInner() {
                 <>
                   {" "}
                   and{" "}
-                  <Hl onGo={setTab} to="deadlines" color={palette.phase.follicular[0]}>
+                  <Hl
+                    onGo={setTab}
+                    to="deadlines"
+                    color={palette.phase.follicular[0]}
+                  >
                     {next.title}
                   </Hl>{" "}
                   {diffDays(today, next.due) < 0

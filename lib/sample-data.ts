@@ -18,6 +18,6 @@ export function emptyData(): AppData {
     deadlines: [],
     cycle: { starts: [], cycleLength: 28, periodLength: 5, logs: {} },
     gym: DEFAULT_GYM_SPLIT,
-    workouts: [],
+    gymLog: {},
   }
 }

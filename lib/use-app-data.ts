@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react"
 
-import { diffDays } from "@/lib/dates"
+import { diffDays, weekdayIndex } from "@/lib/dates"
 import { emptyData } from "@/lib/sample-data"
 import type { AppData, Deadline, DayLog, Task } from "@/lib/types"
 
@@ -29,7 +29,9 @@ function load(): AppData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) {
-      const saved = JSON.parse(raw) as Partial<AppData>
+      const saved = JSON.parse(raw) as Partial<AppData> & {
+        workouts?: string[]
+      }
       const base = emptyData()
       return {
         ...base,
@@ -37,7 +39,16 @@ function load(): AppData {
         version: 2,
         tasks: Array.isArray(saved.tasks) ? saved.tasks : [],
         deadlines: Array.isArray(saved.deadlines) ? saved.deadlines : [],
-        workouts: Array.isArray(saved.workouts) ? saved.workouts : [],
+        gymLog: {
+          // Older versions only kept the dates; assume the planned workout.
+          ...Object.fromEntries(
+            (Array.isArray(saved.workouts) ? saved.workouts : []).map((d) => [
+              d,
+              weekdayIndex(d),
+            ])
+          ),
+          ...saved.gymLog,
+        },
         cycle: { ...base.cycle, ...saved.cycle },
         // The app needs exactly one entry per weekday.
         gym:
@@ -59,14 +70,15 @@ export function useAppData(today: string) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
   }, [data])
 
-  const toggleWorkout = useCallback(
-    (date: string) =>
-      setData((d) => ({
-        ...d,
-        workouts: d.workouts.includes(date)
-          ? d.workouts.filter((w) => w !== date)
-          : [...d.workouts, date],
-      })),
+  /** Record which slot of the split was done on `date`; null clears it. */
+  const logWorkout = useCallback(
+    (date: string, slot: number | null) =>
+      setData((d) => {
+        const gymLog = { ...d.gymLog }
+        if (slot === null) delete gymLog[date]
+        else gymLog[date] = slot
+        return { ...d, gymLog }
+      }),
     []
   )
 
@@ -172,7 +184,7 @@ export function useAppData(today: string) {
 
   return {
     data,
-    toggleWorkout,
+    logWorkout,
     updateGymDay,
     toggleTask,
     addTask,

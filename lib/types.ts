@@ -47,6 +47,6 @@ export interface AppData {
   cycle: CycleSettings
   /** Index 0 = Monday. */
   gym: GymDay[]
-  /** Dates a workout was marked done. */
-  workouts: string[]
+  /** Date → index into `gym` of what was actually done that day. */
+  gymLog: Record<string, number>
 }

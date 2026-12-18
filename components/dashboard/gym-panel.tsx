@@ -8,7 +8,13 @@ import { Chip, TextInput } from "@/components/dashboard/ui"
 import HoldButton from "@/components/kokonutui/hold-button"
 import { Button } from "@/components/ui/button"
 import { PHASE_INFO, type Phase } from "@/lib/cycle"
-import { WEEKDAYS, addDays, weekdayIndex } from "@/lib/dates"
+import { WEEKDAYS, weekdayIndex } from "@/lib/dates"
+import {
+  didTrain,
+  slotForFocus,
+  weekDates as datesOfWeek,
+  weekPlan,
+} from "@/lib/gym"
 import type { GymDay } from "@/lib/types"
 import type { AppActions } from "@/lib/use-app-data"
 import { cn } from "@/lib/utils"
@@ -23,27 +29,46 @@ const CHEERS = [
 
 export function GymPanel({
   gym,
-  workouts,
+  gymLog,
   today,
   phase,
   actions,
 }: {
   gym: GymDay[]
-  workouts: string[]
+  gymLog: Record<string, number>
   today: string
   phase: Phase | null
-  actions: Pick<AppActions, "toggleWorkout" | "updateGymDay">
+  actions: Pick<AppActions, "logWorkout" | "updateGymDay">
 }) {
   const todayIdx = weekdayIndex(today)
   const [picked, setPicked] = useState(todayIdx)
   const [editing, setEditing] = useState(false)
-  const day = gym[picked]
+  const plan = weekPlan(gymLog, today)
+  const weekDates = datesOfWeek(today)
+  const day = gym[plan[picked]]
   const isToday = picked === todayIdx
-  const doneToday = workouts.includes(today)
-  const weekStart = addDays(today, -todayIdx)
-  const weekDates = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
-  const thisWeek = weekDates.filter((d) => workouts.includes(d)).length
+  const pickedDate = weekDates[picked]
+  const doneToday = didTrain(gym, gymLog, today)
+  const thisWeek = weekDates.filter((d) => didTrain(gym, gymLog, d)).length
   const planned = gym.filter((g) => !g.rest).length
+  const focuses = [...new Set(gym.filter((g) => !g.rest).map((g) => g.focus))]
+  const restSlot = gym.findIndex((g) => g.rest)
+  const loggedSlot = gymLog[pickedDate]
+  const loggedFocus =
+    loggedSlot === undefined
+      ? null
+      : gym[loggedSlot].rest
+        ? "Rest"
+        : gym[loggedSlot].focus
+  const logFocus = (focus: string) =>
+    actions.logWorkout(
+      pickedDate,
+      loggedFocus === focus
+        ? null
+        : focus === "Rest"
+          ? restSlot
+          : slotForFocus(gym, gymLog, pickedDate, focus)
+    )
 
   return (
     <div className="flex flex-col gap-6">
@@ -102,7 +127,7 @@ export function GymPanel({
               <button
                 type="button"
                 className="text-xs text-zinc-500 underline-offset-2 hover:underline"
-                onClick={() => actions.toggleWorkout(today)}
+                onClick={() => actions.logWorkout(today, null)}
               >
                 undo
               </button>
@@ -114,7 +139,7 @@ export function GymPanel({
               holdingLabel="Keep going…"
               completeLabel="Nice work!"
               resetAfter={0}
-              onHoldComplete={() => actions.toggleWorkout(today)}
+              onHoldComplete={() => actions.logWorkout(today, plan[todayIdx])}
             >
               Hold to log workout
             </HoldButton>
@@ -143,8 +168,9 @@ export function GymPanel({
           </Button>
         </div>
         <div className="flex justify-between gap-1">
-          {gym.map((g, i) => {
-            const done = workouts.includes(weekDates[i])
+          {plan.map((slot, i) => {
+            const g = gym[slot]
+            const done = didTrain(gym, gymLog, weekDates[i])
             return (
               <motion.button
                 key={i}
@@ -177,6 +203,31 @@ export function GymPanel({
           })}
         </div>
       </div>
+
+      {picked <= todayIdx && (
+        <div className="flex flex-col gap-2">
+          <p className="text-[11px] tracking-widest text-zinc-600 uppercase">
+            {isToday
+              ? "What did you do today?"
+              : `What did you do on ${WEEKDAYS[picked]}?`}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {[...focuses, ...(restSlot === -1 ? [] : ["Rest"])].map((f) => (
+              <Chip
+                key={f}
+                active={loggedFocus === f}
+                onClick={() => logFocus(f)}
+              >
+                {f}
+              </Chip>
+            ))}
+          </div>
+          <p className="text-xs text-zinc-600">
+            Did another day&apos;s workout? Pick it, and the two days swap for
+            the rest of the week.
+          </p>
+        </div>
+      )}
 
       <AnimatePresence>
         {editing && (
