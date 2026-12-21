@@ -127,9 +127,12 @@ logged, so it showed Rest on Fri 18.)
 ### What was said
 
 - Get printouts of my Aadhaar card and my air ticket.
+  - Now also the hotel booking (three printouts).
 - Send the air ticket to my parents.
 - Book a hotel room at Woodlands in Guwahati. (The 17th said Airbnb; the plan
   changed to a hotel.)
+  - Done, but not Woodlands: it looked bad, so booked Swagat Guest House
+    instead (better rating). Confirmed.
 - Book a cab from the hotel to the airport for the 25th (flight is in the
   morning).
 - Pack.
@@ -162,3 +165,5 @@ logged, so it showed Rest on Fri 18.)
   few days before the predicted period, and before any trip.
 - A finished task can spawn the next one (RM call → change MPIN). Marking
   something done should offer "anything that came out of it?"
+- A booking adds its own paperwork (hotel → printout). Trip documents should
+  collect in one place: ticket, ID, stay, cab.
