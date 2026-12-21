@@ -136,6 +136,8 @@ logged, so it showed Rest on Fri 18.)
 - Gym.
 - Study for exams.
 - Start the DMS project or the psychology project, whichever.
+- Gym: leg day (confirmed).
+- Talk to my bank RM (relationship manager). (Added later in the day.)
 
 ### What the tracker needs to hold
 
@@ -151,3 +153,5 @@ logged, so it showed Rest on Fri 18.)
 - The Guwahati trip has now run through five days of dumps (16th: decide the
   date, 17th: book, 18th: pack, 21st: hotel, cab, documents). Trips deserve
   their own space in the tracker.
+- Items arrive in pieces through the day ("I also need to…"): adding one
+  should take a second, without reopening the whole list.
