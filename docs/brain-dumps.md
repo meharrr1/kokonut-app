@@ -138,6 +138,7 @@ logged, so it showed Rest on Fri 18.)
 - Start the DMS project or the psychology project, whichever.
 - Gym: leg day (confirmed).
 - Talk to my bank RM (relationship manager). (Added later in the day.)
+  - Done. Follow-up from the call: change the banking app MPIN.
 - Buy pads. (Added later; same outing as the printouts. Also before the
   trip.)
 
@@ -159,3 +160,5 @@ logged, so it showed Rest on Fri 18.)
   should take a second, without reopening the whole list.
 - Period supplies are worth linking to the cycle tab: a "stock up" nudge a
   few days before the predicted period, and before any trip.
+- A finished task can spawn the next one (RM call → change MPIN). Marking
+  something done should offer "anything that came out of it?"
