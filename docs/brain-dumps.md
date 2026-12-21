@@ -167,3 +167,37 @@ logged, so it showed Rest on Fri 18.)
   something done should offer "anything that came out of it?"
 - A booking adds its own paperwork (hotel → printout). Trip documents should
   collect in one place: ticket, ID, stay, cab.
+
+### End of the day (21st)
+
+Done:
+- Sent the parents the air ticket with its GST bill and the hotel booking
+  slip, and told them who I'm going with.
+- Boarding pass added to DigiYatra.
+- Talked something through with a friend; head feels clearer.
+- Gym: leg day on period day 2, a few fewer exercises. Proud of it.
+- Bought pads. Talked to the RM.
+- Studied FM.
+
+Not done:
+- Project: couldn't start; the group didn't want to yet.
+
+Tonight: pack, look for an internship.
+
+For tomorrow (22nd):
+- Printouts (ticket, Aadhaar, hotel booking), just to be safe.
+- Marketing MCQs, in a break before the class.
+- Ask Harnita for the driver's number.
+
+### What this adds
+
+| Kind | Example | Fields it needs |
+| --- | --- | --- |
+| A win to keep | Leg day on period day 2 | a "proud of" note, seen again later |
+| Blocked by others | Project: the group wasn't ready | "waiting on" state with who, not a failure |
+| Carry to tomorrow | Printouts "tomorrow, to be safe" | move to tomorrow in one tap |
+| Do in a gap | Marketing MCQs in a break before class | a slot ("in a break before X"), not a time |
+| Digital done | Boarding pass on DigiYatra | some prep is done on the phone; trip card should show it as ready |
+| How I feel | "Clearer in my head" | mood lives with the day, like the cycle log |
+
+Courses so far: DMS, FM, marketing, psychology.
