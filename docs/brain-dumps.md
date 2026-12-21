@@ -118,3 +118,36 @@ Back & Biceps on Tue 15, Shoulders & Triceps on Wed 16, Glutes & Abs on Thu 17.
 So the rest moved to Fri 18. The split is a rotation that follows the last
 workout done, not a fixed weekday. The gym tab currently picks the workout by
 weekday, so it shows Glutes & Abs today, which is wrong.
+
+(Fixed the same day: the gym tab now swaps days when another day's workout is
+logged, so it showed Rest on Fri 18.)
+
+## 2026-12-21
+
+### What was said
+
+- Get printouts of my Aadhaar card and my air ticket.
+- Send the air ticket to my parents.
+- Book a hotel room at Woodlands in Guwahati. (The 17th said Airbnb; the plan
+  changed to a hotel.)
+- Book a cab from the hotel to the airport for the 25th (flight is in the
+  morning).
+- Pack.
+- Gym.
+- Study for exams.
+- Start the DMS project or the psychology project, whichever.
+
+### What the tracker needs to hold
+
+| Kind | Example | Fields it needs |
+| --- | --- | --- |
+| Errand with a place | Printouts | needs a shop/printer; batch errands that need going out |
+| Trip checklist | Printout, ticket to parents, hotel, cab, packing | everything for one trip grouped under it, counting down to the 23rd and the 25th |
+| Plan changed | Airbnb became a hotel | edit a plan without losing its follow-ups |
+| Either/or start | DMS or psychology project | "pick one to start" rather than two separate tasks |
+
+### Patterns across dumps
+
+- The Guwahati trip has now run through five days of dumps (16th: decide the
+  date, 17th: book, 18th: pack, 21st: hotel, cab, documents). Trips deserve
+  their own space in the tracker.
