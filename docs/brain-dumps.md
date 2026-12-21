@@ -138,6 +138,8 @@ logged, so it showed Rest on Fri 18.)
 - Start the DMS project or the psychology project, whichever.
 - Gym: leg day (confirmed).
 - Talk to my bank RM (relationship manager). (Added later in the day.)
+- Buy pads. (Added later; same outing as the printouts. Also before the
+  trip.)
 
 ### What the tracker needs to hold
 
@@ -155,3 +157,5 @@ logged, so it showed Rest on Fri 18.)
   their own space in the tracker.
 - Items arrive in pieces through the day ("I also need to…"): adding one
   should take a second, without reopening the whole list.
+- Period supplies are worth linking to the cycle tab: a "stock up" nudge a
+  few days before the predicted period, and before any trip.
