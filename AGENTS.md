@@ -23,3 +23,12 @@ The registry is set in components.json as "@kokonutui".
   wrapping them.
 - Any docs page is available as Markdown, with the full source, by adding
   .md to its URL, e.g. https://kokonutui.com/docs/buttons/particle-button.md
+
+# More component registries
+
+components.json also lists these shadcn registries. Install with the shadcn CLI:
+
+- Aceternity UI: `npx shadcn@latest add @aceternity/<name>` (catalogue: https://ui.aceternity.com/llms.txt)
+- React Bits: `npx shadcn@latest add @react-bits/<Component>-TS-TW` (catalogue: https://reactbits.dev/llms.txt)
+- Eldora UI: `npx shadcn@latest add @eldoraui/<name>` (catalogue: https://www.eldoraui.site/llms.txt)
+- 21st.dev: install a component with the registry URL its page gives (https://21st.dev)
