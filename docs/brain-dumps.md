@@ -201,3 +201,16 @@ For tomorrow (22nd):
 | How I feel | "Clearer in my head" | mood lives with the day, like the cycle log |
 
 Courses so far: DMS, FM, marketing, psychology.
+
+## 2026-12-23 (trip prep)
+
+- Lost the original Aadhaar card. Has it on DigiYatra and DigiLocker, plus the
+  IIM Shillong ID. No other government ID on hand.
+- Printouts: e-Aadhaar (2 copies), air ticket, hotel booking slip.
+- Photo of the college ID (front and back) instead of a photocopy, so the card
+  never leaves the bag.
+- Check with Air India Express that DigiLocker Aadhaar + college ID is fine.
+- Lost ID follow-ups: lock Aadhaar biometrics, order a PVC Aadhaar.
+
+The tracker should let a scary item (lost ID) become a short, calm plan with
+backups, and keep "don't take it out of the bag" kinds of worries in mind.
